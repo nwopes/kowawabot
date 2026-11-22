@@ -19,10 +19,12 @@ export function RawToggleAction({ active, onToggle, className }: RawToggleAction
       aria-pressed={active}
       title={label}
       className={cn(
-        "rounded-md p-1.5 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 touch:opacity-100",
+        "rounded-md p-1.5 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100",
+        // On a touch screen it stays out of the row (one stray tap turned a reply into raw code): the long-press menu has it,
+        // and once on, this button turns it back off.
         active
           ? "bg-raised text-accent opacity-100"
-          : "text-ink-secondary opacity-0 hover:bg-raised hover:text-ink",
+          : "text-ink-secondary opacity-0 hover:bg-raised hover:text-ink touch:hidden",
         className,
       )}
     >

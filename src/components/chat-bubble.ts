@@ -25,6 +25,15 @@ export const SIMPLE_USER_BUBBLE = `${SIMPLE_BUBBLE_SHAPE} bg-bubble-user font-no
 /** At most 560 wide, 80% of the column, and always 82px short of it, so a reply never meets the far edge. */
 export const SIMPLE_BUBBLE_MAX = "max-w-[min(var(--chat-bubble-max),var(--chat-bubble-pct),calc(100%-82px))]";
 
+/** On a phone (under 768px, PHONE_LAYOUT) a message's row stacks: the bubble gets the row's width and its action buttons sit
+ * under it, never beside it. Beside it, the buttons and the hover-only time took 110-170px of a 335px row and squeezed
+ * replies into a narrow column. */
+export const PHONE_MESSAGE_ROW = "max-md:flex-col max-md:gap-0.5";
+/** A phone's bubble widths, the common chat pattern (about 80-85% for what you send; replies wider, as they are what
+ * you read), in place of the desktop's 82px gutter. Text stays 16px with 24px lines (styles.css), the mobile body size. */
+export const PHONE_USER_BUBBLE_MAX = "max-md:max-w-[85%]";
+export const PHONE_BOT_BUBBLE_MAX = "max-md:max-w-[94%]";
+
 /** A plain-text bot bubble drawn outside the transcript's own Bubble: a widget's text fallback or a row that failed. */
 export function plainBotBubble(simple: boolean): string {
   return simple

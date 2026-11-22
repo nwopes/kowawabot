@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DefaultModelSetting } from "./DefaultModelSetting";
 import { Check, Loader2, RefreshCw, TriangleAlert } from "lucide-react";
 
 import { api, type InstanceInfo } from "@/state/store";
@@ -575,6 +576,7 @@ export function EnginesSettings({ simple = false, more }: { simple?: boolean; mo
   };
 
   if (simple && more) return <>
+    <div className="mb-4"><DefaultModelSetting /></div>
     <SimpleEngines rows={rows} isReady={isReady} renderEngine={renderEngine} more={more} offerGemini={!hostedWorkspace && !hasGeminiServer(state.instances)} />
     {orphanEndpoints && <div className="px-4"><ClaudeEndpoints /><ClaudeBedrockEndpoints /></div>}
     {orphanCodexEndpoints && <div className="px-4"><CodexEndpoints /></div>}
@@ -589,6 +591,7 @@ export function EnginesSettings({ simple = false, more }: { simple?: boolean; mo
         </div>
         <RefreshEngines />
       </div>
+      <DefaultModelSetting />
       <EngineSections instances={rows} isReady={isReady} renderEngine={renderEngine} />
       {orphanEndpoints && <div className="px-4"><ClaudeEndpoints /><ClaudeBedrockEndpoints /></div>}
       {orphanCodexEndpoints && <div className="px-4"><CodexEndpoints /></div>}

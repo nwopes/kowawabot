@@ -14,7 +14,9 @@ import { createDesktopPrefs, registerDesktopPrefs } from "../../electron/desktop
 import { createUpdatesConsent, registerUpdatesConsent } from "../../electron/updates-consent.mjs";
 
 const f = vi.hoisted(() => ({ values: [] as unknown[], index: 0, effects: [] as EffectCallback[], state: {} as any, updater: null as any, dispatch: null as any, brand: "default",
-  viewerEmail: undefined as string | null | undefined }));
+  viewerEmail: undefined as string | null | undefined, promotionsOff: false }));
+// These tests cover the cards themselves, as upstream ships them; Kowawa turns them all off (the last describe here).
+vi.mock("@/lib/promotions", () => ({ get PROMOTIONS_OFF() { return f.promotionsOff; } }));
 vi.mock("./Layer", () => ({ Layer: ({ children }: { children: ReactNode }) => children, useIsTopLayer: () => () => true }));
 vi.mock("react", async original => ({ ...await original<typeof import("react")>(),
   useId: () => "test-id",
@@ -370,6 +372,16 @@ describe("This computer's Cloud sign-in card and the star", () => {
     expect(await relaunch()).toContain(STAR);
     press("Not now");
     expect(storage.get(STAR_NOTICE)).toBe("1"); expect(await relaunch()).toBe("");
+  });
+});
+
+describe("Kowawa's promotions off", () => {
+  afterEach(() => { f.promotionsOff = false; });
+  it("shows none of the promotional cards the same launch would otherwise show", async () => {
+    storage.delete(PRODUCT_HUNT_NOTICE);
+    expect(await launch(), "upstream shows the Product Hunt card here").toContain("live on Product Hunt");
+    f.promotionsOff = true;
+    expect(await relaunch()).toBe("");
   });
 });
 

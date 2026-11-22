@@ -232,7 +232,7 @@ export async function main(argv = process.argv.slice(2)) {
     const log = openSync(logPath, "w");
     const route = options.mode === "lan" ? ["--lan"] : base ? ["--public-url", base] : [];
     const server = spawn(process.execPath, ["--experimental-strip-types", "server/openmausbot.ts", "serve", "--no-pair", "--no-open", "--port", String(options.port), ...route], {
-      cwd: ROOT, env: { ...process.env, OMB_DATA_DIR: dataDir }, stdio: ["ignore", log, log],
+      cwd: ROOT, env: { OMB_DISABLE_ANNOUNCEMENTS: "1", ...process.env, OMB_DATA_DIR: dataDir }, stdio: ["ignore", log, log],
     });
     closeSync(log);
     children.push(server);

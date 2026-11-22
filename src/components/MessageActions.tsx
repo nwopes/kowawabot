@@ -217,9 +217,11 @@ export function MessageActions({
     <div
       ref={rootRef}
       className={cn(
-        "relative flex items-center gap-0.5 self-end pb-0.5 transition-opacity duration-150",
+        "relative flex items-center gap-0.5 self-end pb-0.5 transition-opacity duration-150 max-md:self-auto max-md:pb-0",
         mirrored && "flex-row-reverse",
-        shown ? "opacity-100" : "pointer-events-none opacity-0",
+        // A phone stacks the buttons under the bubble (chat-bubble.ts PHONE_MESSAGE_ROW): hidden, they take no room, and a tap on
+        // the message brings them in.
+        shown ? "opacity-100" : "pointer-events-none opacity-0 max-md:touch:hidden",
         className,
       )}
       data-testid="message-actions"

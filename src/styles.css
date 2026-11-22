@@ -1272,6 +1272,26 @@
   line-height: 22px;
   font-family: "omb-chat", var(--font-sans);
 }
+/* A phone's chat copy: 16px on a 24px line, the mobile body size (Android body 16sp, iOS 17pt), which also stops iOS
+   zooming. Paragraphs get a little more air, and a plain bubble a little more padding. ChatView stacks each message's
+   buttons under its bubble there (PHONE_MESSAGE_ROW), so the text gets the screen's width. */
+@media (max-width: 767.98px) {
+  [data-look="bot-bubble"],
+  [data-look="user-bubble"] {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .chat-text,
+  .chat-md {
+    line-height: 24px;
+  }
+  [data-chat-bubble="simple"] .chat-md > * + * {
+    margin-top: 12px;
+  }
+  :where([data-chat-bubble="simple"].bubble-finish, [data-chat-bubble="simple"].bg-bubble-user) {
+    padding: 9px 14px;
+  }
+}
 .chat-md :is(strong, b) {
   font-weight: 600;
 }
