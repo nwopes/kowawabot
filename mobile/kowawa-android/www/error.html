@@ -12,9 +12,11 @@
     <img src="icon.png" alt="" />
     <h1>Can't reach your server</h1>
     <p id="detail">Check this phone's internet connection, and that Kowawa is running on your computer.</p>
+    <p class="or" style="margin:-12px auto 20px;max-width:320px">Restarted Kowawa? Its address may have changed: scan the new code it shows.</p>
     <div class="stack">
       <button type="button" id="retry">Try again</button>
-      <button type="button" class="link" id="change">Use a different server</button>
+      <button type="button" class="quiet" id="scan">Scan a new QR code</button>
+      <button type="button" class="link" id="change">Paste a link instead</button>
     </div>
   </main>
   <script>
@@ -23,6 +25,7 @@
     if (saved) document.getElementById("detail").textContent =
       "Couldn't open " + new URL(saved).host + ". Check this phone's internet connection, and that Kowawa is running on your computer.";
     document.getElementById("retry").addEventListener("click", () => { location.replace(saved || "index.html?change=1"); });
+    document.getElementById("scan").addEventListener("click", () => { location.replace("index.html?change=1&scan=1"); });
     document.getElementById("change").addEventListener("click", () => { location.replace("index.html?change=1"); });
     window.addEventListener("online", () => { if (saved) location.replace(saved); });
     // "online" is not reliable in a WebView: also look for the server quietly and go back when it answers.

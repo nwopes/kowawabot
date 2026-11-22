@@ -4996,7 +4996,7 @@
   "phone.success.done": "Done",
   "phone.code.expired": "That code expired",
   "phone.code.title": "Scan or enter the code",
-  "phone.code.installAndScan": "Install {app} on your phone from the App Store or Google Play, then scan this code in the app.",
+  "phone.code.installAndScan": "Open the {app} app on your phone, tap Scan QR code and point it at this code.",
   "phone.code.notCamera": "Scan it from inside the {app} app, not the camera.",
   "phone.code.expiredDetail": "Create a fresh code when the other device is ready.",
   "phone.code.qrAria": "Device pairing QR code",

@@ -19,18 +19,28 @@
     </section>
 
     <section id="setup" class="stack" hidden>
-      <p style="margin:0 auto 12px">Paste the pairing link from your computer. You only do this once on this phone.</p>
+      <p style="margin:0 auto 12px">Start Kowawa on your computer. It shows a QR code: scan it here.</p>
+      <button type="button" id="scan">Scan QR code</button>
+      <p class="or">or paste the link shown under the code</p>
       <form id="form" novalidate>
         <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
                placeholder="https://…/pair#code=…" aria-label="Pairing link or server address" />
         <p class="error" id="error" role="alert"></p>
-        <button type="submit" id="go">Connect</button>
+        <button type="submit" id="go" class="quiet">Connect</button>
         <button type="button" class="link" id="resume" hidden></button>
       </form>
-      <div class="hint">On the computer running Kowawa, open Settings → Phone &amp; devices to get a pairing link.
-        A paired phone stays signed in.</div>
+      <div class="hint">No code on screen? On the computer, double-click Start Kowawa, or open Settings → Phone &amp; devices
+        in Kowawa. A connected phone stays signed in.</div>
     </section>
   </main>
+
+  <div id="scanner" hidden>
+    <video id="camera" playsinline muted></video>
+    <div class="frame" aria-hidden="true"></div>
+    <p id="scan-text" role="status">Point the camera at the QR code on your computer</p>
+    <button type="button" class="quiet" id="scan-cancel">Cancel</button>
+  </div>
+  <script src="jsqr.js"></script>
   <script>
     const KEY = "kowawa-server";
     const $ = (id) => document.getElementById(id);
@@ -81,6 +91,80 @@
     $("url").addEventListener("input", () => { $("error").textContent = ""; });
     $("resume").addEventListener("click", () => { const last = saved(); if (last) open(new URL(last)); });
 
+    // Scanning: the camera's frames are read here on the phone; a code that holds a link opens it like a pasted one.
+    let stream = null;
+    let scanning = false;
+    function stopScan() {
+      scanning = false;
+      if (stream) for (const track of stream.getTracks()) track.stop();
+      stream = null;
+      $("camera").srcObject = null;
+      $("scanner").hidden = true;
+    }
+    /** The link in a scanned code, or null when the code holds something else. */
+    function scannedLink(text) {
+      const trimmed = String(text).trim();
+      if (!/^https?:\/\/\S+$/i.test(trimmed)) return null;
+      return normalise(trimmed);
+    }
+    async function decode(canvas, context, detector) {
+      if (detector) {
+        try { const found = await detector.detect(canvas); if (found.length) return found[0].rawValue; } catch {}
+      }
+      if (typeof jsQR !== "function") return null;
+      const image = context.getImageData(0, 0, canvas.width, canvas.height);
+      const found = jsQR(image.data, image.width, image.height, { inversionAttempts: "attemptBoth" });
+      return found ? found.data : null;
+    }
+    async function startScan() {
+      $("error").textContent = "";
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("error").textContent = "This phone can't open the camera here. Paste the link instead."; return; }
+      $("scan-text").textContent = "Point the camera at the QR code on your computer";
+      $("scanner").hidden = false;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false });
+      } catch (problem) {
+        stopScan();
+        $("error").textContent = problem && problem.name === "NotAllowedError"
+          ? "Kowawa isn't allowed to use the camera. Allow it in the phone's settings, or paste the link instead."
+          : "The camera didn't open. Paste the link instead.";
+        return;
+      }
+      if ($("scanner").hidden) { stopScan(); return; }
+      const video = $("camera");
+      video.srcObject = stream;
+      await video.play().catch(() => {});
+      scanning = true;
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      const detector = "BarcodeDetector" in window ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+      const read = async () => {
+        if (!scanning) return;
+        let text = null;
+        if (video.videoWidth) {
+          // A smaller copy of the frame is plenty for a code held near, and keeps reading quick on older phones.
+          const scale = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+          canvas.width = Math.round(video.videoWidth * scale);
+          canvas.height = Math.round(video.videoHeight * scale);
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
+          text = await decode(canvas, context, detector);
+        }
+        if (!scanning) return;
+        if (text) {
+          const url = scannedLink(text);
+          if (url) { stopScan(); open(url); return; }
+          $("scan-text").textContent = "That isn't a Kowawa code. Scan the one Kowawa shows on your computer.";
+        }
+        setTimeout(read, 150);
+      };
+      read();
+    }
+    $("scan").addEventListener("click", startScan);
+    $("scan-cancel").addEventListener("click", stopScan);
+    // The phone's back button (MainActivity) closes the camera first.
+    window.__kowawaBack = () => { if ($("scanner").hidden) return false; stopScan(); return true; };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopScan(); });
+
     let timer;
     $("change").addEventListener("click", () => { clearTimeout(timer); showSetup(); });
 
@@ -94,6 +178,7 @@
       timer = setTimeout(() => open(new URL(last)), 400);
     } else {
       showSetup();
+      if (new URLSearchParams(location.search).has("scan")) startScan();
     }
     // The page can be kept alive in history: when it is shown again after a back press, offer the choice.
     window.addEventListener("pageshow", (event) => { if (event.persisted) showSetup(); });

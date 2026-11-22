@@ -12,7 +12,8 @@
   "type": "commonjs",
   "dependencies": {
     "@capacitor/android": "^8.6.2",
-    "@capacitor/core": "^8.6.2"
+    "@capacitor/core": "^8.6.2",
+    "jsqr": "^1.4.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
