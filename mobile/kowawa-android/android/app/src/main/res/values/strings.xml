@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kowawa</string>
+    <string name="title_activity_main">Kowawa</string>
+    <string name="package_name">com.kowawa.app</string>
+    <string name="custom_url_scheme">com.kowawa.app</string>
+</resources>

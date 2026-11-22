@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Kowawa</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0a0a0a; color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); text-align: center; }
+    img { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); }
+    h1 { margin: 20px 0 6px; font-size: 26px; font-weight: 600; }
+    p { margin: 0 0 24px; color: #f5f5f5a8; font-size: 15px; line-height: 22px; max-width: 320px; }
+    form { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+    input { width: 100%; height: 50px; border-radius: 26px; border: 1px solid #f5f5f51a; background: #232323;
+      color: #f5f5f5; font-size: 15px; padding: 0 18px; outline: none; }
+    input:focus { border-color: #f5f5f538; }
+    button { height: 50px; border: 0; border-radius: 26px; background: #FF781C; color: #fff; font-size: 16px; font-weight: 600; }
+    button:disabled { opacity: .5; }
+    .link { background: none; color: #f5f5f5a8; height: auto; font-size: 14px; font-weight: 400; margin-top: 8px; }
+    .hint { margin-top: 18px; font-size: 13px; color: #f5f5f58a; max-width: 340px; line-height: 19px; }
+    .error { color: #ff6463; font-size: 13px; min-height: 18px; margin: 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="" />
+    <h1>Kowawa</h1>
+
+    <section id="connecting" hidden>
+      <p id="connecting-text">Connecting…</p>
+      <button type="button" class="link" id="change">Use a different server</button>
+    </section>
+
+    <section id="setup" hidden>
+      <p>Paste your server's address or the pairing link it printed.</p>
+      <form id="form">
+        <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="https://kowawa.example.com" required />
+        <p class="error" id="error"></p>
+        <button type="submit" id="go">Connect</button>
+      </form>
+      <div class="hint">Start your server with <b>serve</b> and use the link it prints, for example
+        https://your-domain/pair#code=…</div>
+    </section>
+  </main>
+  <script>
+    const KEY = "kowawa-server";
+    const $ = (id) => document.getElementById(id);
+
+    function normalise(raw) {
+      let text = raw.trim();
+      if (!text) return null;
+      if (!/^https?:\/\//i.test(text)) text = "https://" + text;
+      try { return new URL(text); } catch { return null; }
+    }
+
+    function open(url) {
+      // Remember the server's origin, so a one-time pairing code is not replayed on the next launch.
+      try { localStorage.setItem(KEY, url.origin); } catch {}
+      location.href = url.href;
+    }
+
+    function showSetup(message) {
+      $("connecting").hidden = true;
+      $("setup").hidden = false;
+      $("error").textContent = message || "";
+      try { $("url").value = localStorage.getItem(KEY) || ""; } catch {}
+    }
+
+    $("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const url = normalise($("url").value);
+      if (!url) { $("error").textContent = "That doesn't look like an address."; return; }
+      open(url);
+    });
+
+    let timer;
+    $("change").addEventListener("click", () => { clearTimeout(timer); showSetup(); });
+
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch {}
+    const changeRequested = new URLSearchParams(location.search).has("change");
+    if (saved && !changeRequested) {
+      $("connecting").hidden = false;
+      $("connecting-text").textContent = "Connecting to " + new URL(saved).host + "…";
+      timer = setTimeout(() => open(new URL(saved)), 900);
+    } else {
+      showSetup();
+    }
+  </script>
+</body>
+</html>
