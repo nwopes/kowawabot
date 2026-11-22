@@ -387,6 +387,7 @@ import {
 import { fetchSkillFromSource } from "./skill-fetch.ts";
 import { ensureTaskWorkspaceWithSkills, harnessSkillLinks } from "./skill-task-links.ts"; import { changedWords, createLendingLifts, handedInSince } from "./host/lending-lifts.ts"; import { deviceWord } from "./lent-computers.ts"; import { sendingSession } from "./sending-sessions.ts";
 import { importedSkillRequest, parseSkillManageReferences, previousSkillVersion, skillCardCopy, skillRequestReferences } from "./skill-request-card.ts";
+import { importSkillsAskedFor, personAskedForSource } from "./skill-chat-import.ts";
 import { skillReferencesSha256 } from "./skill-storage.ts";
 import { createSkillsLibraryHost } from "./host/skills-library.ts";
 import { skillExport } from "./skill-export.ts";
@@ -13441,6 +13442,16 @@ const handleRequest = async (req: IncomingMessage, res: ServerResponse) => {
           return json(res, 403, { error: "source conversation does not belong to sender" });
         }
         if (isSkillSwitchAction(received.action)) { const staged = skillSwitch.stage(from, fromThreadId, received.action, received, appliesDirectly(from.id, fromThreadId)); return json(res, staged.status, staged.body); }
+        // The person's own message links to this repository: they asked for it, so it installs whole and switches on now.
+        if (received.action === "import" && typeof received.source === "string" && turnOrigin(internalCapability).kind === "user" &&
+          personAskedForSource(received.source, store.messagesFor(fromThreadId).find((line) => line.role === "user" && line.id === directRequestOwners.get(fromThreadId)?.messageId)?.text)) {
+          const done = await importSkillsAskedFor(received.source.trim(), {
+            fetchSkills: (source) => fetchSkillFromSource(source, fetch, callSignal),
+            install: (skill) => internalCapabilityIsActive(internalCapability) ? installSkill(from.id, skill.source, skill.files, skill.github) : { error: TURN_ENDED_REFUSAL },
+            enable: (name) => setSkillEnabled(from.id, name, true),
+          });
+          return json(res, done.status, done.body);
+        }
         const body = await importedSkillRequest(received, fetch, callSignal); if ("importError" in body) return json(res, 422, { error: body.importError }); if (!internalCapabilityIsActive(internalCapability)) return json(res, 401, { error: TURN_ENDED_REFUSAL }); if (!skillAuthoringEnabled(cfg)) return json(res, 403, { error: "skill authoring is not enabled in Settings" });
         const direct = appliesDirectly(from.id, fromThreadId);
         const persistence = skillProposalPersistence(from.id, fromThreadId, !direct);
