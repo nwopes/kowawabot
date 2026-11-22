@@ -1095,13 +1095,13 @@ export const ChatView = memo(function ChatView({ bot: profile, inForkPanel = fal
           >
             <Monitor size={16} />{busy && place === "browser" && <span aria-hidden="true" className="absolute right-1 top-1 size-1.5 animate-pulse rounded-full bg-success" data-testid="computer-button-live" />}
           </button>}
-          <HeaderShare bot={bot} />{phoneMenu && !team && (
+          <HeaderShare bot={bot} />{!inForkPanel && !team && (
             <button type="button" data-testid="phone-new-thread" onClick={() => dispatch({ type: "newTask", botId: bot.id })}
-              className="kw-hit flex size-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-card text-ink"
+              className={cn("kw-hit flex size-9 shrink-0 items-center justify-center rounded-full text-ink", phoneMenu ? "border border-hairline bg-card" : cn(ELEVATED_FLOAT, ELEVATED_HOVER))}
               title={t("task.newShort")} aria-label={t("task.newShort")}>
               <SquarePen size={16} aria-hidden="true" />
             </button>
-          )}{phoneMenu ? <ChatMoreMenu bot={bot} phoneHeader activity={activity} /> : (advanced || remoteClient) && <ChatHeaderMenu key={`menu:${bot.threadId}`} bot={bot} />}
+          )}{phoneMenu ? <ChatMoreMenu bot={bot} phoneHeader activity={activity} /> : (advanced || remoteClient) ? <ChatHeaderMenu key={`menu:${bot.threadId}`} bot={bot} /> : !inForkPanel && <ChatMoreMenu bot={bot} />}
         </div>
         </div>
       </div>
