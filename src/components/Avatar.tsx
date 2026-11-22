@@ -19,11 +19,35 @@ import { useFestivalDress, wornBody } from "@/lib/festival-dress";
 import { t } from "@/lib/i18n";
 import { CarvedAvatar } from "./CarvedAvatar";
 import { steelBodyImage } from "@/lib/steel-body";
-import { newBotOrganicIdentity } from "@/lib/rakazo-avatar";
+import { newBotOrganicIdentity, organicAvatarFamily } from "@/lib/rakazo-avatar";
+import { MASCOT_BODY_IDS } from "../../shared/mascot-bodies";
 import { RakazoBotAvatar } from "./rakazo/RakazoBotAvatar";
 
 /** Bots (and every MausAvatar) wear Rakazo's flat mascots; false brings back the cursor mascot. */
 const USE_RAKAZO_AVATARS = true;
+/** Pickers read this: Rakazo mascots have one face, so expression, eye colour and costume choices are not offered. */
+export const RAKAZO_AVATARS = USE_RAKAZO_AVATARS;
+
+// Rakazo draws ten organic body families; 2 and 8 are the same round blob, so nine look different. Each pickable body
+// gets its own family, in order, and the pickers offer only the first nine.
+const BODY_FAMILIES = [0, 1, 2, 3, 4, 5, 6, 7, 9, 8];
+export const RAKAZO_BODY_CHOICES = 9;
+const bodyIdentities = new Map<string, string>();
+/** An identity whose Rakazo body is the one this body id stands for. */
+export function rakazoBodyIdentity(bodyId: string): string {
+  let identity = bodyIdentities.get(bodyId);
+  if (identity) return identity;
+  const index = (MASCOT_BODY_IDS as readonly string[]).indexOf(bodyId);
+  identity = `body:${bodyId}`;
+  if (index >= 0) {
+    const family = BODY_FAMILIES[index % BODY_FAMILIES.length];
+    for (let n = 0; n < 500; n++) {
+      if (organicAvatarFamily(`body:${n}`) === family) { identity = `body:${n}`; break; }
+    }
+  }
+  bodyIdentities.set(bodyId, identity);
+  return identity;
+}
 
 export const EYE_SCALE = 1.12;
 export const MOUTH_WEIGHT = 11;
@@ -226,7 +250,7 @@ function GradientAvatarComponent(
 const GradientAvatar = forwardRef(GradientAvatarComponent);
 
 function RakazoMausAvatarComponent(
-  { color, state = "idle", size = 44, label, animated, kind, identity }: MausAvatarProps,
+  { color, state = "idle", size = 44, label, animated, kind, identity, bodyId }: MausAvatarProps,
   ref: React.Ref<MausAvatarHandle>,
 ) {
   // Rakazo mascots have no blink, spin or expression beats; the handle stays so callers keep working.
@@ -238,7 +262,7 @@ function RakazoMausAvatarComponent(
     <span {...avatarMarks(kind, "mascot")} className="inline-flex shrink-0">
       <RakazoBotAvatar
         color={hex}
-        identity={newBotOrganicIdentity(identity || hex)}
+        identity={identity?.startsWith("body:") ? identity : identity ? newBotOrganicIdentity(identity) : bodyId ? rakazoBodyIdentity(bodyId) : newBotOrganicIdentity(hex)}
         size={size}
         working={working}
         label={label}
@@ -307,7 +331,8 @@ export function BotAvatar({ bot, size = 44, label, readable = false, ...mascotPr
         size={size}
         label={label ?? bot.name}
         kind="bot"
-        identity={bot.id ?? bot.name}
+        // A body the person picked decides the shape; until then each bot keeps the one its id gives it.
+        identity={bot.mascotBody ? rakazoBodyIdentity(bot.mascotBody) : bot.id ?? bot.name}
       />
     );
   }

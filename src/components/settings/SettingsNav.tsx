@@ -194,7 +194,7 @@ export function SettingsNav({ ctx, place, pages, current, query, hits, keyHits, 
     : page === "phone" && phone.kind === "attention" ? "warning" as const : null;
   const searching = query.trim() !== "";
   return (
-    <nav aria-label={t("settings.title")} className={cn("flex min-h-0 flex-col", narrow ? "flex-1" : "w-[220px] shrink-0 shadow-[inset_-0.5px_0_0_var(--settings-edge)]")}>
+    <nav aria-label={t("settings.title")} className={cn("flex min-h-0 flex-col", narrow ? "min-w-0 flex-1" : "w-[220px] shrink-0 shadow-[inset_-0.5px_0_0_var(--settings-edge)]")}>
       <div className={cn("shrink-0", narrow ? "px-4 pb-2" : "p-3 pb-0")}>
         <SettingsSearchField query={query} onQuery={onQuery} onClose={onClose}
           onFirst={() => listRef.current?.querySelector<HTMLElement>("button[data-settings-hit], button[data-settings-page]")?.focus()} />

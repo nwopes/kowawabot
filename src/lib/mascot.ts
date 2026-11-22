@@ -56,7 +56,7 @@ export const MAUS_COLORS = {
   red: "#FF3E51",
   orange: "#FF781C",
   purple: "#A97EFE",
-  cyan: "#1CC3B0",
+  cyan: "#22D3EE",
   pink: "#FF5EB1",
   yellow: "#FFAF38",
   teal: "#14B8A6",
@@ -76,11 +76,12 @@ export const RAKAZO_AVATAR_COLOR = {
   red: botColorHex("red"),
   orange: botColorHex("orange"),
   purple: botColorHex("violet"),
-  cyan: botColorHex("cyan"),
+  cyan: MAUS_COLORS.cyan,
   pink: botColorHex("magenta"),
   yellow: botColorHex("yellow"),
-  teal: botColorHex("cyan"),
-  coral: botColorHex("red"),
+  // Teal and coral have no Rakazo twin: they keep their own colour, so every swatch gives a different avatar.
+  teal: MAUS_COLORS.teal,
+  coral: MAUS_COLORS.coral,
   silver: botColorHex("gray"),
   // The default Chief of Staff is Rakazo's Forge Orange.
   chrome: botColorHex("orange"),
@@ -97,9 +98,9 @@ export const CHROME_GRADIENT: [string, string, string] = ["#F1F4F7", "#AEB8C3", 
 export const CHROME_EYES = "#1E2833";
 
 export function colorSwatch(color: MausColor): string {
+  // Kowawa: "chrome" is drawn as the bright orange mascot, so its swatch shows that, with a highlight to tell it from orange.
   if (color !== "chrome") return MAUS_COLORS[color];
-  const [light, mid, edge] = CHROME_GRADIENT;
-  return `radial-gradient(circle at 34% 26%, #ffffff 0%, ${light} 20%, ${mid} 55%, ${edge} 100%)`;
+  return `radial-gradient(circle at 34% 26%, #FFD9B8 0%, ${MAUS_COLORS.chrome} 45%, #C2520A 100%)`;
 }
 
 export const MAUS_MOTIONS = [

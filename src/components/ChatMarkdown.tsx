@@ -385,7 +385,7 @@ function LocalFileLink({ filePath, shownPath, shownName, name, source, children,
         onClick={preview.opens ? preview.show : () => void save.save()}
         disabled={!preview.opens && save.state === "saving"}
         title={preview.opens ? preview.label : t("chat.file.saveCopy")}
-        className="inline-flex items-center gap-1 break-words text-start text-accent underline decoration-accent/40 hover:decoration-accent disabled:cursor-wait"
+        className="inline-flex max-w-full min-w-0 items-center gap-1 break-all text-start text-accent underline [&_code]:min-w-0 [&_code]:whitespace-normal [&_code]:break-all decoration-accent/40 hover:decoration-accent disabled:cursor-wait"
       >
         {children}
         {preview.opens ? (

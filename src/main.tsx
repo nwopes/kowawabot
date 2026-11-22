@@ -1,4 +1,5 @@
 import { StrictMode } from "react";
+import { installAppBack } from "./lib/kowawa-app";
 import { createRoot } from "react-dom/client";
 import {
   previewBrowserSignIn, readSessionState, rememberTeamSignIn, takeBrowserSignInFromLocation, takePairingCodeFromLocation, takeInvitedEmailFromLocation,
@@ -21,6 +22,8 @@ import { endedBeforeReload, forgetEndedSession } from "./lib/session-ended";
 import { signInGateShown } from "./lib/sign-in-gate";
 import { startDesktopLaunchMarks } from "./lib/launch-marks";
 import "./styles.css";
+
+installAppBack();
 
 // Before first paint; settleInterfaceMode must run before applySkin writes omb-skin.
 settleInterfaceMode();

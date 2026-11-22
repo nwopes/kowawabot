@@ -14511,6 +14511,19 @@ const handleRequest = async (req: IncomingMessage, res: ServerResponse) => {
         }),
       };
       if (auth.kind === "session") client.sessionId = auth.session.id;
+      // Kowawa: `poll=1` is for clients behind a proxy that holds a stream back until it ends (a Cloudflare quick tunnel
+      // does). The answer ends just after its first real frame, or after POLL_HOLD_MS; the client asks again with `since`.
+      if (url.searchParams.get("poll") === "1") {
+        const write = res.write.bind(res) as (...args: unknown[]) => boolean;
+        let ending: ReturnType<typeof setTimeout> | null = null;
+        const hold = setTimeout(() => client.close(), 20_000);
+        res.on("close", () => { clearTimeout(hold); if (ending) clearTimeout(ending); });
+        (res as { write: unknown }).write = (...args: unknown[]) => {
+          const sent = write(...args);
+          if (!ending && typeof args[0] === "string" && args[0].startsWith("id: ")) ending = setTimeout(() => client.close(), 80);
+          return sent;
+        };
+      }
       res.writeHead(200, {
         "content-type": "text/event-stream",
         "cache-control": "no-cache",
@@ -14537,6 +14550,8 @@ const handleRequest = async (req: IncomingMessage, res: ServerResponse) => {
           resumed,
         } satisfies ServerFrame)}\n\n`,
       );
+      // Kowawa poll mode: a client told to load a snapshot should hear it now, not after the 20 s hold.
+      if (!resumed && url.searchParams.get("poll") === "1") setTimeout(() => client.close(), 80);
       if (resumed) {
         for (const buffered of replayBuffer) {
           if (buffered.seq <= since || !wants(client, buffered.kind, buffered.frames) || (buffered.payload && !teamOwners.reaches(client.ask, buffered.payload)) || !streamFor(client, buffered.person)) continue;

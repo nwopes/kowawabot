@@ -332,7 +332,7 @@
   --identity-red: #FF3E51;
   --identity-orange: #FF781C;
   --identity-purple: #A97EFE;
-  --identity-cyan: #1CC3B0;
+  --identity-cyan: #22D3EE;
   --identity-pink: #FF5EB1;
   --identity-yellow: #FFAF38;
   --identity-teal: #14B8A6;
@@ -3751,4 +3751,9 @@ button:disabled.bg-danger {
 /* Rakazo-style icons: the same Lucide set, drawn at a lighter 1.75 stroke everywhere. */
 svg.lucide {
   stroke-width: 1.75;
+}
+
+/* Kowawa: on a phone, menu rows are tall enough for a thumb. */
+@media (max-width: 767.98px) and (pointer: coarse) {
+  [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"] { min-height: 44px; }
 }

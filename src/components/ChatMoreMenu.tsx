@@ -50,7 +50,8 @@ export function useChatMoreItems(profile: Bot, phoneHeader = false): { items: Si
   const sharing = shareChoices(profile, profile.tasks?.find((task) => task.threadId === bot.threadId), Boolean(useTeamName()));
   const shareItems: SidebarMenuItem[] = [
     { key: TEMPLATE_ITEM, label: t("template.shareAsTemplate"), icon: <LayoutTemplate size={16} />,
-      onSelect: () => askBot(dispatch, profile.id, bot.threadId, TEMPLATE_SHARE_MESSAGE) },
+      // It sends the bot a message (a paid turn), so ask first.
+      onSelect: () => { if (window.confirm("Ask this bot to make a shareable template of itself? This sends it a message.")) askBot(dispatch, profile.id, bot.threadId, TEMPLATE_SHARE_MESSAGE); } },
     ...(sharing.team ? [{ key: "share-team", label: t("conversationShare.withTeam"), icon: <Users size={16} />,
       onSelect: () => openConversationDialog({ kind: "team", botId: profile.id, threadId: bot.threadId }) }] : []),
     ...(sharing.person ? [{ key: "share-person", label: t("conversationShare.withPerson"), icon: <UserPlus size={16} />,

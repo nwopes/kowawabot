@@ -3,6 +3,7 @@ import type { ServerFrame } from "../../shared/wire";
 import { cloudAsleep, markCloudAsleep, onCloudPower, sleepingFrame } from "./cloud-power";
 import { recordBotTextMessage, recordRuntimeEvent } from "./voice-latency-probe";
 import { noteTurnEvent } from "@/state/turn-status";
+import { resilientEventSource } from "./live-events-fallback";
 import { forgetLiveReplies, noteLiveReplyEvent, noteLiveReplyMessage } from "@/state/live-reply";
 
 export const LIVE_EVENTS_PATH = "/api/events";
@@ -158,19 +159,7 @@ function browserPlatform(overrides: Partial<LiveEventsPlatform>): LiveEventsPlat
     overrides.createEventSource ??
     (!NativeEventSource
       ? undefined
-      : (url: string) => {
-          const native = new NativeEventSource(url);
-          const adapter: LiveEventSourceLike = {
-            onopen: null,
-            onerror: null,
-            onmessage: null,
-            close: () => native.close(),
-          };
-          native.onopen = () => adapter.onopen?.();
-          native.onerror = () => adapter.onerror?.();
-          native.onmessage = (event) => adapter.onmessage?.(event);
-          return adapter;
-        });
+      : (url: string) => resilientEventSource(url, NativeEventSource as never));
   if (!createEventSource) return null;
 
   const browserWindow = globalThis.window;

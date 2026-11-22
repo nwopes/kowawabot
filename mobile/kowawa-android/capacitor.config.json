@@ -3,10 +3,12 @@
   "appName": "Kowawa",
   "webDir": "www",
   "backgroundColor": "#0a0a0a",
+  "appendUserAgent": "KowawaApp/1.1",
   "server": {
     "androidScheme": "https",
     "cleartext": true,
-    "allowNavigation": ["*"]
+    "allowNavigation": ["*"],
+    "errorPath": "error.html"
   },
   "android": {
     "allowMixedContent": true,
@@ -14,8 +16,7 @@
   },
   "plugins": {
     "SystemBars": {
-      "style": "DARK",
-      "initialViewportFitValueHint": "cover"
+      "style": "DARK"
     }
   }
 }

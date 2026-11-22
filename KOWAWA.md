@@ -41,3 +41,14 @@ cd android && ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.
 - Rakazo ([github.com/elie222/rakazo](https://github.com/elie222/rakazo)), Apache-2.0: mascot avatar code and the
   icon and brand artwork. Apache-2.0 does not grant trademark rights, so keep this repository private or replace the
   Rakazo artwork before publishing it.
+
+## Phone app notes
+
+- **Live updates behind a buffering proxy:** a Cloudflare quick tunnel holds the live stream back, so the interface
+  falls back to short repeated requests (`src/lib/live-events-fallback.ts`, `poll=1` in `server/index.ts`).
+- **Android shell:** `MainActivity` keeps pages clear of the system bars and keyboard and sends the back button to the
+  page (`src/lib/kowawa-app.ts`). `www/error.html` is shown when the server can't be reached.
+- **Signing in:** a phone pairs once with a link from Settings → Phone & devices (or `pair --ttl 24h`) and stays signed
+  in for 30 days, renewed on use. Browsers on the server's own computer also pair, unless the server is started with
+  `OMB_DEV_TRUST_LOCAL_BROWSER=1`.
+- Usage analytics are off unless turned on in Settings.

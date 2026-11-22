@@ -1,3 +1,4 @@
+import { inKowawaApp, KOWAWA_APP_CHANGE_SERVER } from "@/lib/kowawa-app";
 import { useEffect, useState } from "react";
 import { DesktopWorkspaceSwitcher } from "../components/DesktopWorkspaceSwitcher";
 import { productName } from "../lib/brand";
@@ -20,12 +21,12 @@ import { t } from "../lib/i18n";
 import { formatPairingCode, PAIRING_INPUT_PROBLEM_KEY, readPairingInput } from "../../shared/pairing-code";
 import { isPrivateHost } from "../../shared/private-host";
 
-const input = "mt-1 w-full rounded-md border border-hairline/40 bg-inset px-3 py-2 text-[14px] text-ink outline-none focus:border-accent-border";
-const button = "mt-5 w-full rounded-md bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink disabled:opacity-50";
+const input = "mt-1 w-full rounded-md border border-hairline/40 bg-inset px-3 py-2 text-[14px] text-ink outline-none focus:border-accent-border max-md:min-h-12 max-md:rounded-xl max-md:text-[16px]";
+const button = "mt-5 w-full rounded-md bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink disabled:opacity-50 max-md:min-h-12 max-md:rounded-xl max-md:text-[16px]";
 const fieldLabel = "mt-4 block text-[12px] font-medium text-ink-secondary";
 
 /** Only the desktop app pairs from a link at once; a browser asks, so a sent link cannot sign it in unseen. */
-export function pairsAutomatically(initialCode: string | null, desktop = typeof window !== "undefined" && Boolean(window.ogb?.workspaces)): boolean {
+export function pairsAutomatically(initialCode: string | null, desktop = typeof window !== "undefined" && (Boolean(window.ogb?.workspaces) || inKowawaApp())): boolean {
   return Boolean(initialCode) && desktop;
 }
 
@@ -82,9 +83,16 @@ export function TeamLeftPage({ team }: { team: string | null }) {
   </main>;
 }
 
+/** The server's own wording names its command line; a person on a phone needs the plain version. */
+function friendlyReason(reason: string | null | undefined): string {
+  if (!reason) return "";
+  if (/not signed in/i.test(reason)) return "This device is not signed in yet. Pair it with a code from Settings → Phone & devices on the computer running Kowawa.";
+  return reason.replace(/^unauthorized:\s*/i, "");
+}
+
 export function PairPage({ initialCode, initialEmail = null, reason }: { initialCode: string | null; initialEmail?: string | null; reason?: string }) {
   const [code, setCode] = useState(initialCode ?? "");
-  const [label, setLabel] = useState(defaultDeviceLabel());
+  const [label, setLabel] = useState(inKowawaApp() ? "Kowawa app on Android" : defaultDeviceLabel());
   const [environment, setEnvironment] = useState<EnvironmentDescriptor | null>(null);
   const [session, setSession] = useState<SessionState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -173,10 +181,10 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
         ) : <>
         <h1 className="text-[20px] font-semibold">{pairTitle(environment, mode)}</h1>
         <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">
-          {environment && !cloudHome ? `${t("pair.version", { version: environment.version, platform: environment.platform })} ` : ""}
+          {environment && !cloudHome && !inKowawaApp() ? `${t("pair.version", { version: environment.version, platform: environment.platform })} ` : ""}
           {pairIntro({ mode, sent, email, cloudHome })}
         </p>
-        {reasonWorthShowing(reason) && !connected ? <p className="mt-3 text-[13px] text-ink-secondary">{reasonWorthShowing(reason)}</p> : null}
+        {reasonWorthShowing(reason) && !connected ? <p className="mt-3 text-[13px] text-ink-secondary">{friendlyReason(reasonWorthShowing(reason))}</p> : null}
         {error && cloudHome && initialCode ? <p className="mt-3 text-[13px] text-ink-secondary">{t("pair.expired", { app: productName(), open: t("cloudHome.connect"), section: t("settings.section.cloudAccount") })}</p> : null}
         {!connected && teamPage(environment) ? <div data-team-sign-in className="mt-4 flex flex-col items-start gap-1.5">
           <a href={teamPage(environment)!} className="rounded-md bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink">{t("pair.team.open", { team: environment!.label })}</a>
@@ -271,7 +279,7 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
             <button type="submit" disabled={busy || !codeReady(code)} className={button}>
               {t(busy ? "pair.connecting" : "pair.connect")}
             </button>
-            {where?.origin ? (
+            {where?.origin && !inKowawaApp() ? (
               <p className="mt-3 text-[13px] text-ink-secondary">
                 {t("pair.onPhone")}{" "}
                 <a href={openInAppLink(where.origin, code)} className="text-accent underline">{t("pair.openInApp", { app: productName() })}</a>
@@ -279,7 +287,12 @@ export function PairPage({ initialCode, initialEmail = null, reason }: { initial
             ) : null}
             {ownServer ? (
               <p className="mt-3 text-[13px] text-ink-secondary">
-                {t("pair.noCode")} <code className="select-all rounded bg-inset px-1.5 py-0.5 text-[12px] text-ink">npx openmausbot pair</code>
+                {t("pair.noCode")} On the computer running {productName()}, open Settings → Phone &amp; devices and make one.
+              </p>
+            ) : null}
+            {inKowawaApp() ? (
+              <p className="mt-3 text-[13px] text-ink-secondary">
+                <a href={KOWAWA_APP_CHANGE_SERVER} className="inline-flex min-h-11 items-center text-[15px] text-accent underline">Use a different server</a>
               </p>
             ) : null}
             {emailOffered ? (

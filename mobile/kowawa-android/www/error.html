@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Kowawa</title>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="" />
+    <h1>Can't reach your server</h1>
+    <p id="detail">Check this phone's internet connection, and that Kowawa is running on your computer.</p>
+    <div class="stack">
+      <button type="button" id="retry">Try again</button>
+      <button type="button" class="link" id="change">Use a different server</button>
+    </div>
+  </main>
+  <script>
+    let saved = null;
+    try { saved = localStorage.getItem("kowawa-server"); } catch {}
+    if (saved) document.getElementById("detail").textContent =
+      "Couldn't open " + new URL(saved).host + ". Check this phone's internet connection, and that Kowawa is running on your computer.";
+    document.getElementById("retry").addEventListener("click", () => { location.replace(saved || "index.html?change=1"); });
+    document.getElementById("change").addEventListener("click", () => { location.replace("index.html?change=1"); });
+    window.addEventListener("online", () => { if (saved) location.replace(saved); });
+    // "online" is not reliable in a WebView: also look for the server quietly and go back when it answers.
+    if (saved) setInterval(() => {
+      fetch(saved + "/api/health", { mode: "no-cors", cache: "no-store" }).then(() => location.replace(saved), () => {});
+    }, 5000);
+  </script>
+</body>
+</html>
