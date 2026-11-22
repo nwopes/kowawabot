@@ -4,6 +4,11 @@ export function inKowawaApp(): boolean {
   return typeof navigator !== "undefined" && /\bKowawaApp\b/.test(navigator.userAgent ?? "");
 }
 
+/** A touch-only device (a phone): focusing a text field there opens the keyboard over half the screen. */
+export function touchOnly(): boolean {
+  return typeof matchMedia === "function" && matchMedia("(hover: none) and (pointer: coarse)").matches;
+}
+
 /** The app's own page for typing a different server address. */
 export const KOWAWA_APP_CHANGE_SERVER = "https://localhost/index.html?change=1";
 
@@ -33,6 +38,9 @@ export function handleAppBack(): boolean {
     if (onList) setTimeout(() => { if (!listShown()) listButton()?.click(); }, 60);
     return true;
   }
+  // Things that are open without being a layer: the find bar, a message being edited, a search with text in it.
+  const quick = [...document.querySelectorAll<HTMLElement>("[data-back-close]")].filter(shown).at(-1);
+  if (quick) { quick.click(); return true; }
   // Full-screen panels (Inspector, Activity, the bot's screen, the find bar) are not dialogs but have a Close button.
   if (!onList) {
     const panelClose = [...document.querySelectorAll<HTMLElement>('button[aria-label^="Close"]')].filter(shown).at(-1);

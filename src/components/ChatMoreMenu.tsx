@@ -183,7 +183,7 @@ function RoundChatMoreMenu({ bot, phoneHeader }: { bot: Bot; phoneHeader: boolea
     <SidebarPopoverMenu
       items={items}
       ariaLabel={t("chat.more")}
-      triggerClassName="rounded-full"
+      triggerClassName="kw-hit rounded-full"
       triggerTitle={t("chat.more")}
       renderTrigger={({ open }) => (
         <span
@@ -246,7 +246,7 @@ function ShareMenu({ bot, className }: { bot: Bot; className: string }) {
     <SidebarPopoverMenu
       items={exportItems(items)}
       ariaLabel={t("chat.export.heading")}
-      triggerClassName="rounded-full"
+      triggerClassName="kw-hit rounded-full"
       triggerTitle={t("chat.export.heading")}
       renderTrigger={({ open }) => (
         <span data-panel-share className={cn(className, open && ELEVATED_OPEN)}>

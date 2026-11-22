@@ -1,3 +1,4 @@
+import { touchOnly } from "@/lib/kowawa-app";
 import { engineDisplayName } from "@/lib/engine-rail";
 import { modelLabel, modelProvider } from "@/lib/model-label";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
@@ -284,7 +285,7 @@ export function ModelPicker({
     const find = (selector: string) => (selector ? menu?.querySelector<HTMLElement>(selector) : null);
     const target = wanted === MENU_ITSELF ? menu
       : find(wanted) ?? find("[data-menu-search]") ?? find("[data-current-model]:not(:disabled)") ?? find("[data-menu-row]:not(:disabled)") ?? menu;
-    target?.focus({ preventScroll: true });
+    (touchOnly() && target instanceof HTMLInputElement ? menu : target)?.focus({ preventScroll: true });
     target?.scrollIntoView?.({ block: "nearest" });
   }, [open, placement]);
 

@@ -60,14 +60,15 @@ export function BubbleEditor({
       <div className="mt-2 flex items-center justify-end gap-2">
         <button
           onClick={onCancel}
-          className="rounded-full px-3 py-1 text-[13px] text-ink-secondary hover:bg-raised hover:text-ink"
+          data-back-close
+          className="rounded-full px-3 py-1 max-md:min-h-11 max-md:px-4 text-[13px] text-ink-secondary hover:bg-raised hover:text-ink"
         >
           {t("common.cancel")}
         </button>
         <button
           onClick={submit}
           disabled={!draft.trim()}
-          className="rounded-full bg-accent px-3 py-1 text-[13px] font-medium text-white disabled:opacity-40"
+          className="rounded-full bg-accent px-3 py-1 max-md:min-h-11 max-md:px-4 text-[13px] font-medium text-white disabled:opacity-40"
         >
           {t("chat.send")}
         </button>

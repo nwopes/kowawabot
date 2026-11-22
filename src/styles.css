@@ -3757,3 +3757,23 @@ svg.lucide {
 @media (max-width: 767.98px) and (pointer: coarse) {
   [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"] { min-height: 44px; }
 }
+
+/* Kowawa: small round buttons keep their look on a phone but answer a thumb: an unseen 44px area centred on each.
+   In the components layer so a button's own `absolute`/`fixed` still wins over `position: relative`. */
+@layer components {
+  @media (max-width: 767.98px) and (pointer: coarse) {
+    .kw-hit, [data-composer-actions] button, [data-composer-context] > button, button[data-bot-actions],
+    [data-chathead-pill], .table-action { position: relative; }
+    .kw-hit::before, [data-composer-actions] button::before, [data-composer-context] > button::before, button[data-bot-actions]::before,
+    [data-chathead-pill]::before, .table-action::before {
+      content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+      width: max(100%, 44px); height: max(100%, 44px);
+    }
+  }
+}
+
+/* Kowawa: a phone has no keyboard, so the key hints beside menu rows and buttons are left out. */
+@media (hover: none) and (pointer: coarse) {
+  kbd[aria-hidden="true"], [data-key-hint] { display: none; }
+}
+

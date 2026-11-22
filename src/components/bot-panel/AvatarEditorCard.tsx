@@ -142,7 +142,7 @@ export function AvatarEditorCard({ bot, activeState, onPatch, onClose }: {
         {tab === "bot" && (
           <>
             <div className="grid grid-cols-5 gap-1.5">
-              {(RAKAZO_AVATARS ? MASCOT_BODY_IDS.slice(0, RAKAZO_BODY_CHOICES) : MASCOT_BODY_IDS).map((id) => bodyButton(id, bodyName(id)))}
+              {(RAKAZO_AVATARS ? MASCOT_BODY_IDS.slice(0, RAKAZO_BODY_CHOICES) : MASCOT_BODY_IDS).map((id, index) => bodyButton(id, RAKAZO_AVATARS ? `Shape ${index + 1}` : bodyName(id)))}
             </div>
             {!showsImage && othersToMatch.length > 0 && (
               <button

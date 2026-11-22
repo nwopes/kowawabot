@@ -139,6 +139,7 @@ export function ChatFindBar({ threadId, onClose, inForkPanel = false }: { thread
           type="button"
           onClick={onClose}
           aria-label={t("chat.find.close")}
+          data-back-close
           className="rounded-md p-1 text-ink-secondary hover:bg-raised hover:text-ink"
         >
           <X size={15} />

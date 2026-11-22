@@ -124,7 +124,7 @@ function RoundRoomMoreMenu({ group }: { group: Group }) {
     <SidebarPopoverMenu
       items={items}
       ariaLabel={t("chat.more")}
-      triggerClassName="rounded-full"
+      triggerClassName="kw-hit rounded-full"
       triggerTitle={t("chat.more")}
       renderTrigger={({ open }) => (
         <span

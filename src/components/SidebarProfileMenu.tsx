@@ -417,7 +417,7 @@ export function cloudUsageSummary(plan: CloudPlanSnapshot | null): UsageSummary 
 
 /** A key hint at a menu row's end: plain 12/16 tertiary text, the same for every row. */
 function keyHint(label: string | null | undefined): React.ReactNode {
-  return label ? <span aria-hidden="true" className="shrink-0 text-[12px] leading-4 text-ink-tertiary">{label}</span> : undefined;
+  return label ? <span aria-hidden="true" data-key-hint className="shrink-0 text-[12px] leading-4 text-ink-tertiary">{label}</span> : undefined;
 }
 
 /** ⌘, opens Settings from the app's own menu; a browser has no such key. */

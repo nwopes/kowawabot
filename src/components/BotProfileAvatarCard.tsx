@@ -172,8 +172,8 @@ export function BotProfileAvatarCard({
               {t("botIdentity.body")}
             </div>
             <div className="grid grid-cols-5 gap-1.5">
-              {(RAKAZO_AVATARS ? MASCOT_BODY_IDS.slice(0, RAKAZO_BODY_CHOICES) : MASCOT_BODY_IDS).map((id) => (
-                <BodyButton key={id} id={id} name={bodyName(id)} bot={bot} busy={busy} onPatch={onPatch} />
+              {(RAKAZO_AVATARS ? MASCOT_BODY_IDS.slice(0, RAKAZO_BODY_CHOICES) : MASCOT_BODY_IDS).map((id, index) => (
+                <BodyButton key={id} id={id} name={RAKAZO_AVATARS ? `Shape ${index + 1}` : bodyName(id)} bot={bot} busy={busy} onPatch={onPatch} />
               ))}
             </div>
             {!RAKAZO_AVATARS && FESTIVAL_IDS.map((festival) => (

@@ -86,7 +86,8 @@ export function SidebarPhoneBar({ query, onQuery }: { query: string; onQuery: (q
               type="button"
               onClick={() => onQuery("")}
               aria-label={t("sidebar.searchClose")}
-              className="flex size-7 shrink-0 items-center justify-center rounded-full text-ink-secondary hover:bg-raised hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+              data-back-close
+              className="kw-hit flex size-7 shrink-0 items-center justify-center rounded-full text-ink-secondary hover:bg-raised hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
             >
               <X size={15} aria-hidden="true" />
             </button>
