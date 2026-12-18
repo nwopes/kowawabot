@@ -2,47 +2,43 @@
 
 # Kowawa
 
-**Your own team of AI bots, in a local-first chat app.**
+**My always-on AI team: 17 agents in five departments, on my own server, in my pocket.**
 
-[Quick start](#quick-start) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Showcase](#showcase-kowawa-in-daily-use) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Self-hosting](docs/self-hosting.md) &nbsp;·&nbsp; [Releases](https://github.com/nwopes/kowawa/releases/latest)
+[Showcase](#showcase-kowawa-in-daily-use) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Self-hosting](docs/self-hosting.md) &nbsp;·&nbsp; [Android app](../../releases/latest)
 
-<sub>Kowawa is an independent, open-source, local-first multi-agent chat app inspired by **Grok Bot** — bring your own agents and models, run on your own machine under Apache 2.0. Not affiliated with xAI, Meta, OpenAI, or Manus.</sub>
+Kowawa is a self-hosted workspace where every contact is an AI agent. Each one has a name, a face, a job, a model and its own tools.
+They sit in departments (Studio, Markets, Engineering, Research, Life Ops) under one Chief of Staff, talk to each other in group chats, and run scheduled jobs while I sleep.
+It runs on a Hetzner VPS behind a Cloudflare Tunnel, and I reach it from my Android phone or any browser.
 
-Every bot in the sidebar is a real agent — Claude, Codex, Grok, or other local and API engines running under the hood — with its own
-personality, its own model, its own computer, and its own connected apps.
-Talk to them like contacts. Watch them work. Approve what matters.
-
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![Electron](https://img.shields.io/badge/Electron-macOS%20%C2%B7%20Windows%20%C2%B7%20Ubuntu-2B2E3A?logo=electron&logoColor=9FEAF9)
+![Self-hosted](https://img.shields.io/badge/self--hosted-Hetzner%20VPS-d50c2d?logo=hetzner&logoColor=white)
+![Cloudflare Tunnel](https://img.shields.io/badge/access-Cloudflare%20Tunnel-f38020?logo=cloudflare&logoColor=white)
+![Android](https://img.shields.io/badge/phone-Android%20app-3ddc84?logo=android&logoColor=white)
 ![Agents](https://img.shields.io/badge/agents-Claude%20·%20Codex%20·%20Grok-d97757)
-[![Release](https://img.shields.io/github/v/release/nwopes/kowawa?label=release&color=1084fe&cacheSeconds=300)](https://github.com/nwopes/kowawa/releases/latest)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache%202.0-38d591)
 
 <br>
 
-<a href="https://github.com/nwopes/kowawa/releases/latest/download/Kowawa.dmg">
-  <img src="https://img.shields.io/github/v/release/nwopes/kowawa?style=for-the-badge&label=%E2%AC%87%EF%B8%8F%20%20Download%20for%20Mac%20%28Apple%20silicon%29&labelColor=070707&color=1084fe&cacheSeconds=300" alt="Download the latest Kowawa for Mac with Apple silicon (.dmg)" height="40">
+<a href="../../releases/latest/download/Kowawa.apk">
+  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20Get%20the%20Android%20app-.apk-3ddc84?style=for-the-badge&labelColor=070707" alt="Download the Kowawa Android app (.apk)" height="40">
 </a>
 &nbsp;
-<a href="https://github.com/nwopes/kowawa/releases/latest/download/Kowawa-intel.dmg">
-  <img src="https://img.shields.io/github/v/release/nwopes/kowawa?style=for-the-badge&label=%E2%AC%87%EF%B8%8F%20%20Download%20for%20Mac%20%28Intel%29&labelColor=070707&color=2a9d8f&cacheSeconds=300" alt="Download the latest Kowawa for Intel Macs (.dmg)" height="40">
+<a href="docs/self-hosting.md">
+  <img src="https://img.shields.io/badge/%F0%9F%96%A5%EF%B8%8F%20%20Host%20your%20own-server%20guide-f38020?style=for-the-badge&labelColor=070707" alt="Self-hosting guide" height="40">
 </a>
 &nbsp;
-<a href="https://github.com/nwopes/kowawa/releases/latest/download/Kowawa-setup.exe">
-  <img src="https://img.shields.io/github/v/release/nwopes/kowawa?style=for-the-badge&label=%E2%AC%87%EF%B8%8F%20%20Download%20for%20Windows&labelColor=070707&color=4cc2ff&cacheSeconds=300" alt="Download the latest Kowawa for Windows (.exe)" height="40">
-</a>
-&nbsp;
-<a href="https://github.com/nwopes/kowawa/releases/latest/download/Kowawa-amd64.deb">
-  <img src="https://img.shields.io/github/v/release/nwopes/kowawa?style=for-the-badge&label=%E2%AC%87%EF%B8%8F%20%20Download%20for%20Ubuntu&labelColor=070707&color=e95420&cacheSeconds=300" alt="Download the latest Kowawa for Ubuntu (.deb)" height="40">
+<a href="#quick-start">
+  <img src="https://img.shields.io/badge/%F0%9F%92%BB%20%20Run%20it%20locally-quick%20start-1084fe?style=for-the-badge&labelColor=070707" alt="Quick start" height="40">
 </a>
 
-<sub>[latest release](https://github.com/nwopes/kowawa/releases/latest) &nbsp;·&nbsp; macOS: Apple silicon & Intel · .dmg &nbsp;·&nbsp; Windows: x64 installer &nbsp;·&nbsp; Ubuntu 24.04 x64: .deb or AppImage beta &nbsp;·&nbsp; Fedora x64: .rpm &nbsp;·&nbsp; [all releases](https://github.com/nwopes/kowawa/releases)</sub>
+<sub>Server: any Linux VPS with Node 24+ &nbsp;·&nbsp; Phone: Android .apk &nbsp;·&nbsp; Desktop: build from source on macOS, Windows or Ubuntu</sub>
 
 <br>
 <br>
 
-<img src="docs/screenshots/hero.png" alt="Kowawa — a chat app where every contact is a real AI agent" width="900">
+<img src="docs/showcase/01-hero-workspace.png" alt="Kowawa workspace: the Chief of Staff plans a Saturday with the team and sends the morning brief" width="900">
+
+<sub>Kowawa, the Chief of Staff, checks with Pulse, Basil and Reel before planning my Saturday, then posts the scheduled morning brief.</sub>
 
 </div>
 
