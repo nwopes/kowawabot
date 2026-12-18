@@ -133,7 +133,7 @@ describe("kept Codex app-servers", () => {
   });
 
   it("keep nothing when switched off", () => {
-    vi.stubEnv("OMB_CODEX_SESSION_KEEP", "0");
+    vi.stubEnv("KOWAWA_CODEX_SESSION_KEEP", "0");
     const warm = codexWarmSessions<null>("instance-d");
     expect(warm.keep("thread-1", session())).toBe(false);
     vi.unstubAllEnvs();

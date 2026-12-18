@@ -1313,7 +1313,7 @@
       "app_settings"
     ]
   },
-  "default+mausbot": {
+  "default+kowawa": {
     "bytes": 60385,
     "sha256": "b8efdfde9d452feccc29ae85832f3df68b2c42895895195a30978ccceedf6a10",
     "tools": [
@@ -1374,7 +1374,7 @@
       "mark_notifications_read"
     ]
   },
-  "skills+shared+voice+mausbot": {
+  "skills+shared+voice+kowawa": {
     "bytes": 65786,
     "sha256": "8180347f7b6a065158d7c5e934ba39d54c1eb00dd658cb1365a469a2d7257520",
     "tools": [

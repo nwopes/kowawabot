@@ -9,7 +9,7 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { avatarMarks, type AvatarKind } from "@/lib/avatar-marks";
-import { CHROME_EYES, CHROME_GRADIENT, MAUS_COLORS, RAKAZO_AVATAR_COLOR, type MausColor, type MausMotion, type MausState } from "@/lib/mascot";
+import { CHROME_EYES, CHROME_GRADIENT, KOWAWA_COLORS, RAKAZO_AVATAR_COLOR, type KowawaColor, type KowawaMotion, type KowawaState } from "@/lib/mascot";
 import { CursorAvatar, type CursorAvatarHandle } from "./CursorAvatar";
 import { ACTIVE_STATES } from "./mascot-motion";
 import { avatarCropRadius, botAvatarProfile, clampAvatarFocus, clampAvatarZoom, mascotFaceInk, type BotAvatarCrop, type MascotFaceColor } from "../../shared/bot-avatar";
@@ -23,7 +23,7 @@ import { newBotOrganicIdentity, organicAvatarFamily } from "@/lib/rakazo-avatar"
 import { MASCOT_BODY_IDS } from "../../shared/mascot-bodies";
 import { RakazoBotAvatar } from "./rakazo/RakazoBotAvatar";
 
-/** Bots (and every MausAvatar) wear Rakazo's flat mascots; false brings back the cursor mascot. */
+/** Bots (and every KowawaAvatar) wear Rakazo's flat mascots; false brings back the cursor mascot. */
 const USE_RAKAZO_AVATARS = true;
 /** Pickers read this: Rakazo mascots have one face, so expression, eye colour and costume choices are not offered. */
 export const RAKAZO_AVATARS = USE_RAKAZO_AVATARS;
@@ -56,7 +56,7 @@ const POINTER_GAZE = { forward: 1, authored: 0.25 };
 
 interface MotionFaces
   extends Partial<
-    Record<Exclude<MausMotion, "none">, { state?: MausState; blink?: boolean; spin?: number }>
+    Record<Exclude<KowawaMotion, "none">, { state?: KowawaState; blink?: boolean; spin?: number }>
   > {}
 
 const MOTION_FACE: MotionFaces = {
@@ -94,17 +94,17 @@ const FLAT_LOOK = true;
 /** Rakazo cuts the eyes out in the page colour. */
 const FLAT_EYES = "#0a0a0a";
 
-const gradientFor = (color: MausColor): [string, string, string] => {
+const gradientFor = (color: KowawaColor): [string, string, string] => {
   if (color === "chrome" && !FLAT_LOOK) return CHROME_GRADIENT;
-  const fill = MAUS_COLORS[color] ?? MAUS_COLORS.green;
+  const fill = KOWAWA_COLORS[color] ?? KOWAWA_COLORS.green;
   if (FLAT_LOOK) return [fill, fill, fill];
   return [mix(fill, "#ffffff", 0.55), fill, mix(fill, "#000000", 0.42)];
 };
 
-const roomGradients = new Map<MausColor, [string, string, string]>();
+const roomGradients = new Map<KowawaColor, [string, string, string]>();
 
 /** One array per colour, so a memoised mascot drawn with it does not draw again. */
-export function roomAvatarGradient(color: MausColor): [string, string, string] {
+export function roomAvatarGradient(color: KowawaColor): [string, string, string] {
   let gradient = roomGradients.get(color);
   if (!gradient) {
     const fill = `var(--identity-${color})`;
@@ -113,15 +113,15 @@ export function roomAvatarGradient(color: MausColor): [string, string, string] {
   return gradient;
 }
 
-export type MausAvatarHandle = CursorAvatarHandle;
+export type KowawaAvatarHandle = CursorAvatarHandle;
 
-export type MausAvatarProps = {
-  color: MausColor;
-  state?: MausState;
+export type KowawaAvatarProps = {
+  color: KowawaColor;
+  state?: KowawaState;
   expression?: number;
   size?: number;
   label?: string;
-  motion?: MausMotion;
+  motion?: KowawaMotion;
   motionKey?: number;
   turn?: number;
   gaze?: { x?: number; y?: number };
@@ -143,9 +143,9 @@ export type MausAvatarProps = {
   identity?: string;
 };
 
-function MausAvatarComponent(props: MausAvatarProps, ref: React.Ref<MausAvatarHandle>) {
+function KowawaAvatarComponent(props: KowawaAvatarProps, ref: React.Ref<KowawaAvatarHandle>) {
   const { bodyId, color, size, state, motion, motionKey, gaze, trackPointer, animated, label, kind } = props;
-  if (USE_RAKAZO_AVATARS) return <RakazoMausAvatar ref={ref} {...props} />;
+  if (USE_RAKAZO_AVATARS) return <RakazoKowawaAvatar ref={ref} {...props} />;
   if (isCarvedBody(bodyId)) {
     return (
       <CarvedAvatar
@@ -191,8 +191,8 @@ function GradientAvatarComponent(
     gradient,
     faceColor,
     kind,
-  }: MausAvatarProps,
-  ref: React.Ref<MausAvatarHandle>,
+  }: KowawaAvatarProps,
+  ref: React.Ref<KowawaAvatarHandle>,
 ) {
   const silhouette = MASCOT_BODIES[botMascotBody(bodyId)];
   const chrome = color === "chrome" && !FLAT_LOOK;
@@ -204,7 +204,7 @@ function GradientAvatarComponent(
     setExpression: (index: number) => inner.current?.setExpression(index),
   }));
 
-  const [motionState, setMotionState] = useState<MausState | null>(null);
+  const [motionState, setMotionState] = useState<KowawaState | null>(null);
   useEffect(() => {
     if (motion === "none" || animated === false) return;
     const beat = MOTION_FACE[motion];
@@ -249,9 +249,9 @@ function GradientAvatarComponent(
 
 const GradientAvatar = forwardRef(GradientAvatarComponent);
 
-function RakazoMausAvatarComponent(
-  { color, state = "idle", size = 44, label, animated, kind, identity, bodyId }: MausAvatarProps,
-  ref: React.Ref<MausAvatarHandle>,
+function RakazoKowawaAvatarComponent(
+  { color, state = "idle", size = 44, label, animated, kind, identity, bodyId }: KowawaAvatarProps,
+  ref: React.Ref<KowawaAvatarHandle>,
 ) {
   // Rakazo mascots have no blink, spin or expression beats; the handle stays so callers keep working.
   useImperativeHandle(ref, () => ({ blink: () => {}, spin: () => {}, setExpression: () => {} }));
@@ -271,17 +271,17 @@ function RakazoMausAvatarComponent(
   );
 }
 
-const RakazoMausAvatar = forwardRef(RakazoMausAvatarComponent);
+const RakazoKowawaAvatar = forwardRef(RakazoKowawaAvatarComponent);
 
-export const MausAvatar = memo(forwardRef(MausAvatarComponent));
+export const KowawaAvatar = memo(forwardRef(KowawaAvatarComponent));
 
-export type BotAvatarProps = Omit<MausAvatarProps, "color" | "gradient"> & {
+export type BotAvatarProps = Omit<KowawaAvatarProps, "color" | "gradient"> & {
   readable?: boolean;
   bot: {
     /** Seeds the Rakazo body, so each bot keeps its shape. */
     id?: string;
     name?: string;
-    color: MausColor;
+    color: KowawaColor;
     avatarUrl?: string | null;
     avatarCrop?: BotAvatarCrop;
     avatarZoom?: number;
@@ -322,7 +322,7 @@ export function BotAvatar({ bot, size = 44, label, readable = false, ...mascotPr
 
   if (outcome !== "flatImage") {
     return (
-      <MausAvatar
+      <KowawaAvatar
         bodyId={wornBody(bot.mascotBody, bot.color, festival)}
         {...mascotProps}
         color={bot.color}

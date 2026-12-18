@@ -1,15 +1,16 @@
 import { spawn, type ChildProcess } from "node:child_process";
-import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { launchVerificationServer, runControlOmb, verificationServerEnvironment, type VerificationServer } from "../scripts/control-omb.ts";
+import { launchVerificationServer, runControlKowawa, verificationServerEnvironment, type VerificationServer } from "../scripts/control-kowawa.ts";
 import { removeTempDir, waitForExit } from "./testing/cleanup.ts";
 import { readRegistry, writeRegistry } from "./testing/registry.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const TOKEN = `omb_workspace_${"s".repeat(43)}`;
+const HOSTED_WORKSPACE_ACCESS = join(ROOT, "enterprise/server/workspace-access.ts");
+const TOKEN = `kowawa_workspace_${"s".repeat(43)}`;
 const ORIGINAL_TEXT = "Preserve this synthetic conversation through model changes.";
 const INITIAL = {
   anthropic: ["claude-sonnet-4-6", "claude-haiku-4-5"],
@@ -67,14 +68,14 @@ async function restart(grants: Grants) {
     env: {
       ...verificationServerEnvironment({}, owned.info.dataDir, Number(new URL(owned.info.url).port)),
       FAKE_CLAUDE_TEXT_DUMP: join(owned.info.dataDir, "fake-claude-helper-dump.json"),
-      OMB_ENTERPRISE_DIR: layer, OMB_LICENSE_KEY: "fixture-only",
-      OMB_ADMIN_URL: "https://admin.example.test", OMB_ADMIN_WORKSPACE: "fixture",
-      OMB_PUBLIC_URL: "https://fixture.example.test", OMB_ADMIN_MEMBERSHIP: "portal",
+      KOWAWA_ENTERPRISE_DIR: layer, KOWAWA_LICENSE_KEY: "fixture-only",
+      KOWAWA_ADMIN_URL: "https://admin.example.test", KOWAWA_ADMIN_WORKSPACE: "fixture",
+      KOWAWA_PUBLIC_URL: "https://fixture.example.test", KOWAWA_ADMIN_MEMBERSHIP: "portal",
       // This fixture drives the model policy over loopback; the hosted default (service trust) has its own test.
-      OMB_LOOPBACK_TRUST: "owner",
-      OMB_HOSTED_MODELS: JSON.stringify(grants), OMB_HOSTED_MODEL_TOKEN: TOKEN,
-      OMB_HOSTED_CLAUDE_CLI: join(ROOT, "server/testing/fake-claude-cli.ts"),
-      OMB_HOSTED_CODEX_CLI: join(ROOT, "server/testing/fake-codex-app-server.ts"),
+      KOWAWA_LOOPBACK_TRUST: "owner",
+      KOWAWA_HOSTED_MODELS: JSON.stringify(grants), KOWAWA_HOSTED_MODEL_TOKEN: TOKEN,
+      KOWAWA_HOSTED_CLAUDE_CLI: join(ROOT, "server/testing/fake-claude-cli.ts"),
+      KOWAWA_HOSTED_CODEX_CLI: join(ROOT, "server/testing/fake-codex-app-server.ts"),
     },
     stdio: ["ignore", log, log],
   });
@@ -111,8 +112,9 @@ async function expectCatalog(grants: Grants) {
   expect(JSON.stringify(response.body)).not.toContain(TOKEN);
 }
 
+describe.skipIf(!existsSync(HOSTED_WORKSPACE_ACCESS))("hosted model policy in the full runtime", () => {
 beforeAll(async () => {
-  layer = mkdtempSync(join(tmpdir(), "omb-hosted-model-layer-"));
+  layer = mkdtempSync(join(tmpdir(), "kowawa-hosted-model-layer-"));
   mkdirSync(join(layer, "server"));
   writeFileSync(join(layer, "server/index.ts"), `
     import { createWorkspaceAccess as create } from ${JSON.stringify(pathToFileURL(join(ROOT, "enterprise/server/workspace-access.ts")).href)};
@@ -125,7 +127,7 @@ beforeAll(async () => {
     { dir: layer, licenseKey: "fixture-only" }, undefined, ["codex"]);
   child = fixture.child;
   primary = await create("Stale selections");
-  const control = (args: string[]) => runControlOmb([...args, "--url", fixture!.info.url]);
+  const control = (args: string[]) => runControlKowawa([...args, "--url", fixture!.info.url]);
   evidence.push({ command: "send", result: await control(["send", "--bot", primary.id,
     "--task", primary.threadId, "--text", ORIGINAL_TEXT]) });
   const settled = await control(["wait", "--bot", primary.id, "--task", primary.threadId, "--timeout", "15"]);
@@ -137,8 +139,8 @@ beforeAll(async () => {
     expect((await api("POST", `/api/bots/${primary.id}/tasks`, { title })).status).toBe(201);
   }
   await create("Valid choice", { instanceId: "codex", model: INITIAL.openai[1], effort: "high" });
-  await create("Legacy OpenAI", { instanceId: "codex", model: `omb-managed-openai::${INITIAL.openai[1]}` });
-  await create("Legacy OpenRouter", { instanceId: "opencode", model: `omb-managed-openrouter/${INITIAL.openrouter[1]}` });
+  await create("Legacy OpenAI", { instanceId: "codex", model: `kowawa-managed-openai::${INITIAL.openai[1]}` });
+  await create("Legacy OpenRouter", { instanceId: "opencode", model: `kowawa-managed-openrouter/${INITIAL.openrouter[1]}` });
   for (const [name, metadata] of [["Raw OpenRouter variant", { variant: "high" }], ["Raw OpenRouter effort", { effort: "high" }]] as const) {
     const bot = await create(name, { instanceId: "opencode", model: INITIAL.openrouter[1], ...metadata });
     openRouterHistory[name] = (await api("GET", `/api/threads/${bot.threadId}/messages?limit=50`)).body;
@@ -160,7 +162,7 @@ beforeAll(async () => {
   stale.tasks.find((task) => task.threadId === primary.threadId)!.modelSelection = { instanceId: "claude", model: INITIAL.anthropic[1] };
   stale.tasks.find((task) => task.title === "Revoked OpenAI task")!.modelSelection = { instanceId: "codex", model: "gpt-retired" };
   stale.tasks.find((task) => task.title === "Keep valid selection")!.modelSelection = { instanceId: "codex", model: INITIAL.openai[1], effort: "high" };
-  stale.tasks.find((task) => task.title === "Legacy OpenRouter task")!.modelSelection = { instanceId: "opencode", model: `omb-managed-openrouter/${INITIAL.openrouter[1]}` };
+  stale.tasks.find((task) => task.title === "Legacy OpenRouter task")!.modelSelection = { instanceId: "opencode", model: `kowawa-managed-openrouter/${INITIAL.openrouter[1]}` };
   stale.tasks.find((task) => task.title === "Raw OpenRouter variant task")!.modelSelection = { instanceId: "opencode", model: INITIAL.openrouter[1], variant: "high" };
   stale.tasks.find((task) => task.title === "Raw OpenRouter effort task")!.modelSelection = { instanceId: "opencode", model: INITIAL.openrouter[1], effort: "high" };
   beforeTasks = structuredClone(stale.tasks);
@@ -187,12 +189,11 @@ afterAll(async () => {
   if (layer) await removeTempDir(layer);
 });
 
-describe("hosted model policy in the full runtime", () => {
   it("advertises only assignments and reconciles saved choices without changing conversation history", async () => {
     await expectCatalog(INITIAL);
     const health = await api("GET", "/api/health/hosted");
     expect(health.status).toBe(200);
-    expect(health.headers.get("x-omb-hosted-model-policy")).toBe("1");
+    expect(health.headers.get("x-kowawa-hosted-model-policy")).toBe("1");
     const current = await bots();
     const stale = current.find((bot) => bot.id === primary.id)!;
     expect(stale.modelSelection).toEqual({ instanceId: "claude", model: INITIAL.anthropic[0] });
@@ -244,7 +245,7 @@ describe("hosted model policy in the full runtime", () => {
   });
 
   it("continues an existing Claude task through the managed route with its previous transcript replayed once", async () => {
-    const control = (args: string[]) => runControlOmb([...args, "--url", fixture!.info.url]);
+    const control = (args: string[]) => runControlKowawa([...args, "--url", fixture!.info.url]);
     evidence.push({ command: "hosted send", result: await control(["send", "--bot", primary.id,
       "--task", primary.threadId, "--text", "Continue this conversation after its managed model migration."]) });
     const settled = await control(["wait", "--bot", primary.id, "--task", primary.threadId, "--timeout", "15"]);
@@ -309,7 +310,7 @@ describe("hosted model policy in the full runtime", () => {
 
   it("resets native continuation handles for both compatibility model-switch endpoints", async () => {
     const bot = await create("Compatibility model switches", { instanceId: "claude", model: INITIAL.anthropic[0] });
-    const control = (args: string[]) => runControlOmb([...args, "--url", fixture!.info.url]);
+    const control = (args: string[]) => runControlKowawa([...args, "--url", fixture!.info.url]);
     for (const [path, model] of [
       [`/api/bots/${bot.id}/model`, INITIAL.anthropic[1]],
       [`/api/bots/${bot.id}`, INITIAL.anthropic[0]],

@@ -1,18 +1,17 @@
 # Kowawa
 
-Kowawa is a personal fork of [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (Apache-2.0) with a
-Rakazo / Grok Bot style interface. The bots run on the `claude` (Claude Code) CLI signed in on the server, so they use
-an existing Claude subscription.
+Kowawa is an open-source, local-first multi-agent chat app ([Apache License 2.0](LICENSE)) with a
+clean dark interface. The bots run on the `claude` (Claude Code) CLI — and other supported local agent CLIs — signed in on the server, so they use
+your existing subscription.
 
-## What changed from OpenMausBot
+## Highlights
 
-- **Look:** Rakazo's colours (near-black ground, `#232323` cards), a list sidebar instead of tiles, the model picker in
-  the message box, lighter 1.75-stroke icons, and Rakazo-style dialogs. Dark by default.
-- **Mascots:** bot avatars are Rakazo's mascot shapes, ported into `src/lib/rakazo-avatar/` and
-  `src/components/rakazo/` (set `USE_RAKAZO_AVATARS` in `src/components/Avatar.tsx` to `false` for the old ones).
-- **Icons and brand:** Rakazo's app icon and brand kit (`public/`, `public/brand/`, `build/icon.*`). The original
-  OpenMausBot icons are in `.original-assets/`.
-- **Name:** the product and the default Chief of Staff are called Kowawa.
+- **Look:** Dark by default (`#232323` cards on a near-black ground), a list sidebar instead of tiles, the model picker in
+  the message box, lighter 1.75-stroke icons, and streamlined dialogs.
+- **Mascots:** Bot avatars use custom mascot shapes in `src/lib/rakazo-avatar/` and
+  `src/components/rakazo/` (set `USE_RAKAZO_AVATARS` in `src/components/Avatar.tsx` to `false` for the alternate set).
+- **Icons and brand:** Custom Kowawa mochi app icon and brand assets (`public/`, `public/brand/`, `build/icon.*`).
+- **Name:** The product and the default Chief of Staff are called Kowawa.
 - **Android app:** `mobile/kowawa-android/` is a Capacitor app. It scans the pairing QR code (or takes a pasted link) once,
   then opens that server's interface.
 
@@ -74,10 +73,8 @@ cd android && ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.
 
 ## Credits and licences
 
-- OpenMausBot, © Milind Soni and OpenMausBot contributors, Apache-2.0 (see `LICENSE`, `LICENSING.md`).
-- Rakazo ([github.com/elie222/rakazo](https://github.com/elie222/rakazo)), Apache-2.0: mascot avatar code and the
-  icon and brand artwork. Apache-2.0 does not grant trademark rights, so keep this repository private or replace the
-  Rakazo artwork before publishing it.
+- Kowawa is licensed under the [Apache License 2.0](LICENSE) (see [LICENSING.md](LICENSING.md)).
+- Upstream and third-party copyright and attribution notices (including upstream codebase attributions, Rakazo mascot code, and bundled runtime dependencies) are maintained in [NOTICE](NOTICE) and [`third_party/`](third_party/).
 
 ## Phone app notes
 
@@ -87,5 +84,5 @@ cd android && ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.
   page (`src/lib/kowawa-app.ts`). `www/error.html` is shown when the server can't be reached.
 - **Signing in:** a phone pairs once by scanning the starter's QR code (or a link from Settings → Phone & devices, or `pair --ttl 24h`) and stays signed
   in for 30 days, renewed on use. Browsers on the server's own computer also pair, unless the server is started with
-  `OMB_DEV_TRUST_LOCAL_BROWSER=1`.
+  `KOWAWA_DEV_TRUST_LOCAL_BROWSER=1`.
 - Usage analytics are off unless turned on in Settings.

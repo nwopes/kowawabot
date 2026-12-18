@@ -1,14 +1,14 @@
 import { CURSOR_STATES, type CursorState } from "@/components/CursorAvatar";
 import { botShowsUnread } from "./bot-unread";
 import { lastNonReceipt } from "./receipts";
-import type { MausColor } from "../../shared/wire";
+import type { KowawaColor } from "../../shared/wire";
 import type { LocaleKey } from "@/locales";
 import { botColorHex } from "./rakazo-avatar/bot-avatar-colors";
 
-export { MAUS_COLOR_NAMES, type MausColor } from "../../shared/wire";
+export { KOWAWA_COLOR_NAMES, type KowawaColor } from "../../shared/wire";
 
-export type MausState = CursorState;
-export const MAUS_STATES = CURSOR_STATES;
+export type KowawaState = CursorState;
+export const KOWAWA_STATES = CURSOR_STATES;
 
 /** CursorAvatar ships French group labels; these mirror its STATE_GROUPS memberships exactly. */
 export const STATE_GROUPS = {
@@ -47,10 +47,10 @@ export const STATE_GROUPS = {
     "bouncing",
     "powering-down",
   ],
-} satisfies Record<string, MausState[]>;
+} satisfies Record<string, KowawaState[]>;
 
 // Bright, flat bot colours (Rakazo / Grok Bot style palette).
-export const MAUS_COLORS = {
+export const KOWAWA_COLORS = {
   green: "#00C972",
   blue: "#2A92FE",
   red: "#FF3E51",
@@ -64,10 +64,10 @@ export const MAUS_COLORS = {
   silver: "#94A3B8",
   // "chrome" (the default Chief of Staff) is drawn as a bright orange blob instead of steel.
   chrome: "#FF781C",
-} satisfies Record<MausColor, string>;
+} satisfies Record<KowawaColor, string>;
 
 /**
- * The Rakazo palette colour each OMB colour wears on a Rakazo bot avatar
+ * The Rakazo palette colour each KOWAWA colour wears on a Rakazo bot avatar
  * (src/components/rakazo). Teal and coral have no Rakazo twin, so they take the nearest one.
  */
 export const RAKAZO_AVATAR_COLOR = {
@@ -76,34 +76,34 @@ export const RAKAZO_AVATAR_COLOR = {
   red: botColorHex("red"),
   orange: botColorHex("orange"),
   purple: botColorHex("violet"),
-  cyan: MAUS_COLORS.cyan,
+  cyan: KOWAWA_COLORS.cyan,
   pink: botColorHex("magenta"),
   yellow: botColorHex("yellow"),
   // Teal and coral have no Rakazo twin: they keep their own colour, so every swatch gives a different avatar.
-  teal: MAUS_COLORS.teal,
-  coral: MAUS_COLORS.coral,
+  teal: KOWAWA_COLORS.teal,
+  coral: KOWAWA_COLORS.coral,
   silver: botColorHex("gray"),
   // The default Chief of Staff is Rakazo's Forge Orange.
   chrome: botColorHex("orange"),
-} satisfies Record<MausColor, string>;
+} satisfies Record<KowawaColor, string>;
 
-export const MAUS_COLOR_LABEL = {
+export const KOWAWA_COLOR_LABEL = {
   green: "mascotColor.green", blue: "mascotColor.blue", red: "mascotColor.red", orange: "mascotColor.orange",
   purple: "mascotColor.purple", cyan: "mascotColor.cyan", pink: "mascotColor.pink", yellow: "mascotColor.yellow",
   teal: "mascotColor.teal", coral: "mascotColor.coral", silver: "mascotColor.silver",
   chrome: "mascotColor.chrome",
-} as const satisfies Record<MausColor, LocaleKey>;
+} as const satisfies Record<KowawaColor, LocaleKey>;
 
 export const CHROME_GRADIENT: [string, string, string] = ["#F1F4F7", "#AEB8C3", "#66717E"];
 export const CHROME_EYES = "#1E2833";
 
-export function colorSwatch(color: MausColor): string {
+export function colorSwatch(color: KowawaColor): string {
   // Kowawa: "chrome" is drawn as the bright orange mascot, so its swatch shows that, with a highlight to tell it from orange.
-  if (color !== "chrome") return MAUS_COLORS[color];
-  return `radial-gradient(circle at 34% 26%, #FFD9B8 0%, ${MAUS_COLORS.chrome} 45%, #C2520A 100%)`;
+  if (color !== "chrome") return KOWAWA_COLORS[color];
+  return `radial-gradient(circle at 34% 26%, #FFD9B8 0%, ${KOWAWA_COLORS.chrome} 45%, #C2520A 100%)`;
 }
 
-export const MAUS_MOTIONS = [
+export const KOWAWA_MOTIONS = [
   "arrive",
   "switch",
   "customize",
@@ -118,10 +118,10 @@ export const MAUS_MOTIONS = [
   "failure",
 ] as const;
 
-export type MausMotion = "none" | (typeof MAUS_MOTIONS)[number];
+export type KowawaMotion = "none" | (typeof KOWAWA_MOTIONS)[number];
 
 interface LegacyStates {
-  [state: string]: MausState;
+  [state: string]: KowawaState;
 }
 
 const LEGACY_STATES: LegacyStates = {
@@ -137,15 +137,15 @@ const LEGACY_STATES: LegacyStates = {
   mischievous: "playful",
 };
 
-const KNOWN_STATES = new Set<string>(MAUS_STATES);
+const KNOWN_STATES = new Set<string>(KOWAWA_STATES);
 
-export function normalizeState(value: string | null | undefined): MausState | null {
+export function normalizeState(value: string | null | undefined): KowawaState | null {
   if (!value) return null;
-  if (KNOWN_STATES.has(value)) return value as MausState;
+  if (KNOWN_STATES.has(value)) return value as KowawaState;
   return LEGACY_STATES[value] ?? null;
 }
 
-export const PICKABLE_STATES: MausState[] = [
+export const PICKABLE_STATES: KowawaState[] = [
   "idle",
   "happy",
   "curious",
@@ -181,7 +181,7 @@ export function endedOnFailure(messages: readonly MascotMessage[] | undefined): 
   return isFailedStep(lastNonReceipt(messages));
 }
 
-export function stateForBot(bot: MascotBotProfile): MausState {
+export function stateForBot(bot: MascotBotProfile): KowawaState {
   const pinned = normalizeState(bot.mascotExpression);
   if (pinned) return pinned;
 

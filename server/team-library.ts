@@ -4,11 +4,11 @@ import { PACKAGE_V1_VERSION } from "../shared/package-format.ts";
 import { fetchGithubFolder } from "./share-github.ts";
 import { parseTeamManifest, type ParsedTeamManifest } from "./team-manifest.ts";
 
-export const TEAM_LIBRARY_REPOSITORY = "https://github.com/milind-soni/openmausbot-teams";
-export const TEAM_LIBRARY_RAW_ROOT = "https://raw.githubusercontent.com/milind-soni/openmausbot-teams/main";
+export const TEAM_LIBRARY_REPOSITORY = "https://github.com/nwopes/kowawa-teams";
+export const TEAM_LIBRARY_RAW_ROOT = "https://raw.githubusercontent.com/nwopes/kowawa-teams/main";
 export const TEAM_LIBRARY_CATALOG_URL = `${TEAM_LIBRARY_RAW_ROOT}/catalog.json`;
 
-// Templates published from MausBot are merged into the catalog automatically, so it grows by several a day.
+// Templates published from Kowawa are merged into the catalog automatically, so it grows by several a day.
 const MAX_CATALOG_BYTES = 2_000_000, MAX_CATALOG_TEAMS = 1000;
 const MAX_MANIFEST_BYTES = 1_000_000;
 
@@ -31,7 +31,7 @@ export interface TeamCatalogEntry {
 }
 
 export interface TeamCatalog {
-  format: "openmaus.catalog";
+  format: "kowawa.catalog";
   version: 1;
   repositoryUrl: typeof TEAM_LIBRARY_REPOSITORY;
   teams: TeamCatalogEntry[];
@@ -70,7 +70,7 @@ function stringList(value: unknown, field: string, maxItems: number): string[] {
 
 /** Validate the remotely maintained index before any of it reaches the renderer. */
 export function parseTeamCatalog(value: unknown): TeamCatalog {
-  if (!isRecord(value) || value.format !== "openmaus.catalog" || value.version !== 1) {
+  if (!isRecord(value) || value.format !== "kowawa.catalog" || value.version !== 1) {
     throw new Error("The team library catalog is not supported");
   }
   if (!Array.isArray(value.teams) || value.teams.length > MAX_CATALOG_TEAMS) {
@@ -100,7 +100,7 @@ export function parseTeamCatalog(value: unknown): TeamCatalog {
       ...(raw.package !== undefined
         ? { package: relativeFile(raw.package, `${field}.package`, ".md", "packages/") }
         : {}),
-      manifest: relativeFile(raw.manifest, `${field}.manifest`, ".mausteam.json", prefix),
+      manifest: relativeFile(raw.manifest, `${field}.manifest`, ".kowawateam.json", prefix),
       ...(raw.folder === `teams/${slug}` ? { folder: `teams/${slug}` } : {}),
       readme: relativeFile(raw.readme, `${field}.readme`, "README.md", prefix),
       members:
@@ -116,7 +116,7 @@ export function parseTeamCatalog(value: unknown): TeamCatalog {
     };
   });
   return {
-    format: "openmaus.catalog",
+    format: "kowawa.catalog",
     version: 1,
     repositoryUrl: TEAM_LIBRARY_REPOSITORY,
     teams,
@@ -246,10 +246,10 @@ export function githubManifestUrls(input: string): string[] {
       return [
         `https://raw.githubusercontent.com/${owner}/${repo}/main/botmrr.md`,
         `https://raw.githubusercontent.com/${owner}/${repo}/main/team.md`,
-        `https://raw.githubusercontent.com/${owner}/${repo}/main/team.mausteam.json`,
+        `https://raw.githubusercontent.com/${owner}/${repo}/main/team.kowawateam.json`,
         `https://raw.githubusercontent.com/${owner}/${repo}/master/botmrr.md`,
         `https://raw.githubusercontent.com/${owner}/${repo}/master/team.md`,
-        `https://raw.githubusercontent.com/${owner}/${repo}/master/team.mausteam.json`,
+        `https://raw.githubusercontent.com/${owner}/${repo}/master/team.kowawateam.json`,
       ];
     }
     if (parts.length >= 5 && (parts[2] === "blob" || parts[2] === "raw")) {

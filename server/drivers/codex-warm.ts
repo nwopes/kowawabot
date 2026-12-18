@@ -125,7 +125,7 @@ export class CodexConnection {
   /** No turn is running: a request from the app-server is refused, and only the token total is kept. */
   private unattended(message: any): void {
     if (message?.id !== undefined && message.method) {
-      this.write({ jsonrpc: "2.0", id: message.id, error: { code: -32601, message: "No OpenMausBot turn is running on this thread." } });
+      this.write({ jsonrpc: "2.0", id: message.id, error: { code: -32601, message: "No Kowawa turn is running on this thread." } });
       return;
     }
     const total = message?.method === "thread/tokenUsage/updated" && message.params?.threadId === this.nativeThreadId
@@ -221,8 +221,8 @@ export interface KeptCodex<Carried> {
   carried: Carried;
 }
 
-/** `OMB_CODEX_SESSION_KEEP=0` ends every app-server with its turn. */
-const keepEnabled = (): boolean => process.env.OMB_CODEX_SESSION_KEEP !== "0";
+/** `KOWAWA_CODEX_SESSION_KEEP=0` ends every app-server with its turn. */
+const keepEnabled = (): boolean => process.env.KOWAWA_CODEX_SESSION_KEEP !== "0";
 
 /**
  * One provider account's kept app-servers, one per conversation (per-chat in session-idle.ts): a completed turn leaves

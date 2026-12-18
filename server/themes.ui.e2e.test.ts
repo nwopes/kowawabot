@@ -1,15 +1,15 @@
 // A person's theme in a real browser against a real server (temporary home): it paints the window live, Settings lists
 // it, the reset keys and ?safe-look both get back to the default look. Runs where a Chromium and playwright-core are named:
-//   OMB_UI_CHROMIUM=<chrome or headless shell> OMB_UI_PLAYWRIGHT_CORE=<playwright-core dir> OMB_UI_DIST=<vite build dir>
-//   [OMB_UI_SHOTS=<folder for screenshots>] vitest run server/themes.ui.e2e.test.ts
+//   KOWAWA_UI_CHROMIUM=<chrome or headless shell> KOWAWA_UI_PLAYWRIGHT_CORE=<playwright-core dir> KOWAWA_UI_DIST=<vite build dir>
+//   [KOWAWA_UI_SHOTS=<folder for screenshots>] vitest run server/themes.ui.e2e.test.ts
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { WELCOME_VERSION } from "../electron/onboarding-record.mjs";
-import { launchVerificationServer, runControlOmb } from "../scripts/control-omb.ts";
+import { launchVerificationServer, runControlKowawa } from "../scripts/control-kowawa.ts";
 
-const { OMB_UI_CHROMIUM: chromiumPath, OMB_UI_PLAYWRIGHT_CORE: playwrightPath, OMB_UI_DIST: dist, OMB_UI_SHOTS: shots } = process.env;
+const { KOWAWA_UI_CHROMIUM: chromiumPath, KOWAWA_UI_PLAYWRIGHT_CORE: playwrightPath, KOWAWA_UI_DIST: dist, KOWAWA_UI_SHOTS: shots } = process.env;
 const ready = Boolean(chromiumPath && playwrightPath && dist);
 
 let fixture: Awaited<ReturnType<typeof launchVerificationServer>>;
@@ -37,7 +37,7 @@ it.skipIf(!ready)("paints a theme live, lists it in Settings, and the reset keys
     return { status: res.status, body: await res.json().catch(() => ({})) as any };
   };
   await api("PUT", "/api/config", { onboarding: { completedAt: new Date().toISOString(), version: WELCOME_VERSION } });
-  await runControlOmb(["new-bot", "--name", "Scout", "--url", url]);
+  await runControlKowawa(["new-bot", "--name", "Scout", "--url", url]);
   const page = await browser.newPage({ viewport: { width: 1280, height: 820 } });
   const remote: string[] = [];
   page.on("request", (request: any) => { if (!request.url().startsWith(url)) remote.push(request.url()); });

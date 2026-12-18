@@ -26,8 +26,8 @@ describe("kowawa-start options", () => {
   });
 
   it("keeps data where it was asked to, then next to the checkout if a folder is already there, then in the home folder", () => {
-    expect(dataDirFor({ dataDir: "/tmp/asked" }, { OMB_DATA_DIR: "/tmp/env" }, "/home/me", () => true)).toBe(resolve("/tmp/asked"));
-    expect(dataDirFor({ dataDir: null }, { OMB_DATA_DIR: "/tmp/env" }, "/home/me", () => true)).toBe(resolve("/tmp/env"));
+    expect(dataDirFor({ dataDir: "/tmp/asked" }, { KOWAWA_DATA_DIR: "/tmp/env" }, "/home/me", () => true)).toBe(resolve("/tmp/asked"));
+    expect(dataDirFor({ dataDir: null }, { KOWAWA_DATA_DIR: "/tmp/env" }, "/home/me", () => true)).toBe(resolve("/tmp/env"));
     expect(dataDirFor({ dataDir: null }, {}, "/home/me", () => true)).toMatch(/\.kowawa-data$/);
     expect(dataDirFor({ dataDir: null }, {}, "/home/me", () => false)).toBe(resolve("/home/me/.kowawa-data"));
   });

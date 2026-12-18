@@ -13,7 +13,7 @@ import { annotateFailedCall } from "./connector-scope-hint.ts";
 const ACCOUNT_ERROR = /not accessible by integration/i;
 
 /** Marks the note a frame carries, so a frame that must not get one can be told from one that does. */
-const NOTE = "\u0000omb-account-hint:";
+const NOTE = "\u0000kowawa-account-hint:";
 
 /** A connected account of one app, as the services inventory gives it. */
 export interface ConnectedAccount {
@@ -54,7 +54,7 @@ export function accountHint(slugs: readonly string[], accounts: ConnectedAccount
   if (known.length < 2) return "";
   const app = appName(toolkit);
   const names = known.map((account) => account.alias?.trim() || account.id).join(", ");
-  return `OpenMausBot note: ${app} refused this because the connected account the call used cannot reach it. `
+  return `Kowawa note: ${app} refused this because the connected account the call used cannot reach it. `
     + `That is about that account, not about a lack of access to ${app}: ${app} has ${known.length} connected accounts (${names}). `
     + `Name another one in the call's account field (an alias or an id) and try it once, `
     + `before telling the person you have no access to ${app}.`;

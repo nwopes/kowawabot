@@ -20,7 +20,7 @@ export const HELP = `Start Kowawa
   --lan              this Wi-Fi network only: no tunnel, the phone must be on the same network
   --local            this computer only: no phone access
   --port N           the server's port (default 8799)
-  --data-dir DIR     where bots and chats are kept (default: OMB_DATA_DIR, else .kowawa-data next to this folder if it exists, else ~/.kowawa-data)
+  --data-dir DIR     where bots and chats are kept (default: KOWAWA_DATA_DIR, else .kowawa-data next to this folder if it exists, else ~/.kowawa-data)
   --rebuild          build the interface again even if a build exists
   --no-open          do not open a browser on this computer
   --help
@@ -68,7 +68,7 @@ export function lanAddresses(interfaces = networkInterfaces()) {
 /** Where bots and chats live: the folder asked for, else one already next to this checkout, else the home folder's. */
 export function dataDirFor(options, env = process.env, home = homedir(), exists = existsSync) {
   const beside = join(ROOT, "..", ".kowawa-data");
-  return resolve(options.dataDir || env.OMB_DATA_DIR || (exists(beside) ? beside : join(home, ".kowawa-data")));
+  return resolve(options.dataDir || env.KOWAWA_DATA_DIR || (exists(beside) ? beside : join(home, ".kowawa-data")));
 }
 
 const say = (line = "") => console.log(line);
@@ -90,16 +90,16 @@ function findCloudflared() {
 }
 
 async function getJson(url, init = {}) {
-  const response = await fetch(url, { ...init, headers: { "content-type": "application/json", "x-openmausbot-cli": "1", ...init.headers }, signal: AbortSignal.timeout(init.timeout ?? 4000) });
+  const response = await fetch(url, { ...init, headers: { "content-type": "application/json", "x-kowawa-cli": "1", ...init.headers }, signal: AbortSignal.timeout(init.timeout ?? 4000) });
   return { status: response.status, body: await response.json().catch(() => ({})) };
 }
 
 async function serverUp(port) {
-  try { return (await getJson(`http://127.0.0.1:${port}/api/health`)).body?.app === "openmausbot"; } catch { return false; }
+  try { return (await getJson(`http://127.0.0.1:${port}/api/health`)).body?.app === "kowawa"; } catch { return false; }
 }
 
 async function reaches(origin) {
-  try { return (await getJson(`${origin}/api/health`, { timeout: 6000 })).body?.app === "openmausbot"; } catch { return false; }
+  try { return (await getJson(`${origin}/api/health`, { timeout: 6000 })).body?.app === "kowawa"; } catch { return false; }
 }
 
 async function waitFor(check, budgetMs, everyMs = 1000) {
@@ -231,8 +231,8 @@ export async function main(argv = process.argv.slice(2)) {
     const logPath = join(dataDir, "kowawa-server.log");
     const log = openSync(logPath, "w");
     const route = options.mode === "lan" ? ["--lan"] : base ? ["--public-url", base] : [];
-    const server = spawn(process.execPath, ["--experimental-strip-types", "server/openmausbot.ts", "serve", "--no-pair", "--no-open", "--port", String(options.port), ...route], {
-      cwd: ROOT, env: { OMB_DISABLE_ANNOUNCEMENTS: "1", ...process.env, OMB_DATA_DIR: dataDir }, stdio: ["ignore", log, log],
+    const server = spawn(process.execPath, ["--experimental-strip-types", "server/kowawa.ts", "serve", "--no-pair", "--no-open", "--port", String(options.port), ...route], {
+      cwd: ROOT, env: { KOWAWA_DISABLE_ANNOUNCEMENTS: "1", ...process.env, KOWAWA_DATA_DIR: dataDir }, stdio: ["ignore", log, log],
     });
     closeSync(log);
     children.push(server);

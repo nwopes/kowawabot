@@ -1,24 +1,23 @@
 # Hosted workspace sign-in and revocation
 
 This repository ships the workspace-side protocol adapter, not a hosted
-administration console. The adapter is optional, belongs to the licensed
-`enterprise/` layer, and does not add dependencies to the desktop or ordinary
-self-hosted server. An independently deployed identity service owns its own
+administration console. The adapter is optional and does not add dependencies
+to the desktop or ordinary self-hosted server. An independently deployed identity service owns its own
 accounts, invitations and provider gateway.
 
 ## Configuration and protocol
 
-An operator configures the workspace with an HTTPS `OMB_ADMIN_URL` origin,
-its `OMB_ADMIN_WORKSPACE` slug, its exact HTTPS `OMB_PUBLIC_URL`, and an
+An operator configures the workspace with an HTTPS `KOWAWA_ADMIN_URL` origin,
+its `KOWAWA_ADMIN_WORKSPACE` slug, its exact HTTPS `KOWAWA_PUBLIC_URL`, and an
 active `admin` entitlement. Partial or invalid hosted configuration denies
 remote access; it never enables legacy email or QR sign-in as a fallback.
 Unproxied loopback without a session is a *service*, not the owner, on a hosted
 workspace (see [shared-workspace trust](shared-workspace-trust.md)): it keeps
 health, the Slack worker's guarded routes and the bots' capability routes, and
 every admin change needs a session. For recovery an operator restarts with
-`OMB_LOOPBACK_TRUST=owner`.
+`KOWAWA_LOOPBACK_TRUST=owner`.
 The `identity.example.test` URLs below illustrate external identity-service
-endpoints; requests use the configured `OMB_ADMIN_URL`, not the tenant origin.
+endpoints; requests use the configured `KOWAWA_ADMIN_URL`, not the tenant origin.
 
 1. The workspace's `/api/auth/hosted/start` creates bounded, expiring state
    and a secure host-only handoff cookie. It redirects to the identity
@@ -58,7 +57,7 @@ advertises `contractVersion: 1`, `supportedContractVersions: [1]` and
 `legacyPolicy: "legacy-v1"`; supported versions are an explicit list, not an
 assumption that arbitrary older or newer versions work.
 
-An operator may explicitly set `OMB_ADMIN_MEMBERSHIP=portal` when the identity
+An operator may explicitly set `KOWAWA_ADMIN_MEMBERSHIP=portal` when the identity
 service is the sole membership authority. This requires the complete valid
 hosted configuration above. Only sessions internally marked after a successful
 portal grant exchange may skip the local allow-list; ordinary email sessions,
@@ -72,8 +71,8 @@ The public `GET /api/health/hosted` capability probe returns `200` only when
 complete hosted configuration, explicit portal membership, the loaded access
 hook, and a currently valid `admin` entitlement are all present; otherwise it
 returns a generic `503`. Its successful response
-includes `{ok:true,service:"openmausbot",membershipAuthority:"portal",workspace:"<slug>"}`
-plus the contract metadata above and the `X-OMB-Hosted-Contract-Version: 1`
+includes `{ok:true,service:"kowawa",membershipAuthority:"portal",workspace:"<slug>"}`
+plus the contract metadata above and the `X-KOWAWA-Hosted-Contract-Version: 1`
 response header, emitted by the running runtime for an authenticated deployment
 probe to relay. A wrapper must not manufacture this version for an older runtime.
 It exposes no credentials or sessions
@@ -111,7 +110,7 @@ service.
 ```sh
 pnpm typecheck
 pnpm lint
-pnpm exec vitest run server/hosted-access.test.ts enterprise/server/workspace-access.test.ts server/email-signin.test.ts server/sessions.test.ts server/request-auth.test.ts server/enterprise.test.ts server/browser-live.test.ts server/fleet.test.ts server/fleet-cli.test.ts server/fleet-agent.test.ts server/fleet-cli-filesystem.test.ts src/components/WorkspacesSection.test.ts
+pnpm exec vitest run server/hosted-access.test.ts server/email-signin.test.ts server/sessions.test.ts server/request-auth.test.ts server/enterprise.test.ts server/browser-live.test.ts server/fleet.test.ts server/fleet-cli.test.ts server/fleet-agent.test.ts server/fleet-cli-filesystem.test.ts src/components/WorkspacesSection.test.ts
 pnpm test:packaged-server
 ```
 
