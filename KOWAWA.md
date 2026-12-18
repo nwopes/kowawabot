@@ -8,9 +8,9 @@ your existing subscription.
 
 - **Look:** Dark by default (`#232323` cards on a near-black ground), a list sidebar instead of tiles, the model picker in
   the message box, lighter 1.75-stroke icons, and streamlined dialogs.
-- **Mascots:** Bot avatars use custom mascot shapes in `src/lib/rakazo-avatar/` and
-  `src/components/rakazo/` (set `USE_RAKAZO_AVATARS` in `src/components/Avatar.tsx` to `false` for the alternate set).
-- **Icons and brand:** Custom Kowawa mochi app icon and brand assets (`public/`, `public/brand/`, `build/icon.*`).
+- **Mascots:** Bot avatars use Kowawa mascot shapes in `src/lib/kowawa-avatar/` and
+  `src/components/kowawa/` (set `USE_KOWAWA_AVATARS` in `src/components/Avatar.tsx` to `false` for the alternate set).
+- **Icons and brand:** Custom Kowawa mochi app icon and brand assets (`public/`, `build/icon.*`).
 - **Name:** The product and the default Chief of Staff are called Kowawa.
 - **Android app:** `mobile/kowawa-android/` is a Capacitor app. It scans the pairing QR code (or takes a pasted link) once,
   then opens that server's interface.
@@ -74,7 +74,7 @@ cd android && ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.
 ## Credits and licences
 
 - Kowawa is licensed under the [Apache License 2.0](LICENSE) (see [LICENSING.md](LICENSING.md)).
-- Upstream and third-party copyright and attribution notices (including upstream codebase attributions, Rakazo mascot code, and bundled runtime dependencies) are maintained in [NOTICE](NOTICE) and [`third_party/`](third_party/).
+- Upstream and third-party copyright and attribution notices are maintained in [NOTICE](NOTICE) and [`third_party/`](third_party/).
 
 ## Phone app notes
 

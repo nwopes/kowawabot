@@ -1,7 +1,5 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
-// From packages/ui-web/src/bot-avatar.tsx: shipped mascot shapes (`#hex::shape_N`) and organic
-// bodies seeded from the bot's identity, with cut-out bar eyes and working-state motion.
-// The "rakazo" logo avatar set and the photo-avatar working ring are not ported.
+// Shipped mascot shapes (`#hex::shape_N`) and organic bodies seeded from the bot's identity,
+// with cut-out bar eyes and working-state motion.
 import type { CSSProperties } from "react";
 import { memo, useEffect, useMemo, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
@@ -20,15 +18,15 @@ import {
   SHIPPED_BOT_AVATAR_EYES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
   shippedBotAvatarShapePath,
-} from "@/lib/rakazo-avatar";
+} from "@/lib/kowawa-avatar";
 import { useAvatarMotionVisibility } from "./use-avatar-motion-visibility";
-import "./rakazo-avatar.css";
+import "./kowawa-avatar.css";
 
-export interface RakazoBotAvatarProps {
+export interface KowawaBotAvatarProps {
   /** `#hex`, `#hex::shape_N` or a palette id/name. */
   color: string;
   size?: number;
-  /** Moves and glows like a Rakazo bot whose run is working. */
+  /** Moves and glows while the bot's run is working. */
   working?: boolean;
   /** The bot's id; it picks the organic body and the motion. */
   identity?: string;
@@ -36,14 +34,14 @@ export interface RakazoBotAvatarProps {
   className?: string;
 }
 
-export const RakazoBotAvatar = memo(function RakazoBotAvatar({
+export const KowawaBotAvatar = memo(function KowawaBotAvatar({
   color,
   size = 36,
   working = false,
   identity = "",
   label,
   className,
-}: RakazoBotAvatarProps) {
+}: KowawaBotAvatarProps) {
   const parsed = useMemo(() => parseBotAvatar(color), [color]);
   const effectiveId = identity || parsed.color || "agent";
   const colorDef = useMemo(
@@ -85,7 +83,7 @@ export const RakazoBotAvatar = memo(function RakazoBotAvatar({
       size={size}
       isWorking={working}
       label={label}
-      className={cn("rakazo-shape-avatar", className)}
+      className={cn("kowawa-shape-avatar", className)}
     />
   );
 });
@@ -116,7 +114,7 @@ function OrganicAvatar({
       viewBox={ORGANIC_AVATAR_VIEWBOX}
       eyes={ORGANIC_AVATAR_EYES}
       eyeTilt={organicAvatarEyeTilt(seed)}
-      className={cn("rakazo-organic-avatar", className)}
+      className={cn("kowawa-organic-avatar", className)}
     />
   );
 }
@@ -169,7 +167,7 @@ function MascotAvatar({
       role={label ? "img" : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
-      className={cn("rakazo-mascot-avatar shrink-0 overflow-visible select-none", className)}
+      className={cn("kowawa-mascot-avatar shrink-0 overflow-visible select-none", className)}
       data-working={isWorking}
       data-paused={!visible}
       data-shape-family={seed % 10}
@@ -180,23 +178,23 @@ function MascotAvatar({
           width: size,
           height: size,
           flex: "none",
-          "--rakazo-mascot-unit": `${unit}px`,
+          "--kowawa-mascot-unit": `${unit}px`,
         } as CSSProperties
       }
     >
       {(["idle", "working"] as const).map((mode) => (
         <path
           key={mode}
-          className={`rakazo-mascot-avatar-body rakazo-mascot-avatar-body-${mode}`}
+          className={`kowawa-mascot-avatar-body kowawa-mascot-avatar-body-${mode}`}
           d={body}
           fill={color}
           style={
             {
-              "--rakazo-mascot-path": `path("${body}")`,
+              "--kowawa-mascot-path": `path("${body}")`,
               filter:
                 mode === "working"
                   ? `drop-shadow(0 0 ${Math.round(size * 0.16 * unit)}px ${color})`
-                  : "drop-shadow(0 calc(2 * var(--rakazo-mascot-unit)) calc(3 * var(--rakazo-mascot-unit)) rgba(0,0,0,.34))",
+                  : "drop-shadow(0 calc(2 * var(--kowawa-mascot-unit)) calc(3 * var(--kowawa-mascot-unit)) rgba(0,0,0,.34))",
             } as CSSProperties
           }
         >
@@ -215,7 +213,7 @@ function MascotAvatar({
         {(["idle", "working"] as const).map((mode) => (
           <g
             key={mode}
-            className={`rakazo-mascot-avatar-eyes rakazo-mascot-avatar-eyes-${mode} ${eyeClass}`}
+            className={`kowawa-mascot-avatar-eyes kowawa-mascot-avatar-eyes-${mode} ${eyeClass}`}
             style={{ transformOrigin: eyeOrigin }}
           >
             <BarEyes eyes={eyes} />
@@ -237,9 +235,9 @@ function BarEyes({ eyes }: { eyes: AvatarEyes }) {
 /** Eyes are cut-outs in the page color unless the body is nearly white or black. */
 function eyeFill(bodyHex: string): string {
   const tone = botEyeTone(bodyHex);
-  if (tone === "dark") return "rakazo-mascot-eyes-dark";
-  if (tone === "light") return "rakazo-mascot-eyes-light";
-  return "rakazo-mascot-eyes-page";
+  if (tone === "dark") return "kowawa-mascot-eyes-dark";
+  if (tone === "light") return "kowawa-mascot-eyes-light";
+  return "kowawa-mascot-eyes-page";
 }
 
 const reducedMotionMedia = "(prefers-reduced-motion: reduce)";

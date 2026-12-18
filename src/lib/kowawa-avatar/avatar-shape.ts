@@ -1,4 +1,3 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
 type AvatarPoint = readonly [number, number];
 
 let organicAvatarTemplates: readonly (readonly AvatarPoint[])[] | undefined;

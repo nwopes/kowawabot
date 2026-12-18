@@ -3,7 +3,7 @@ import { botShowsUnread } from "./bot-unread";
 import { lastNonReceipt } from "./receipts";
 import type { KowawaColor } from "../../shared/wire";
 import type { LocaleKey } from "@/locales";
-import { botColorHex } from "./rakazo-avatar/bot-avatar-colors";
+import { botColorHex } from "./kowawa-avatar/bot-avatar-colors";
 
 export { KOWAWA_COLOR_NAMES, type KowawaColor } from "../../shared/wire";
 
@@ -49,7 +49,7 @@ export const STATE_GROUPS = {
   ],
 } satisfies Record<string, KowawaState[]>;
 
-// Bright, flat bot colours (Rakazo / Grok Bot style palette).
+// Bright, flat bot colours.
 export const KOWAWA_COLORS = {
   green: "#00C972",
   blue: "#2A92FE",
@@ -67,10 +67,10 @@ export const KOWAWA_COLORS = {
 } satisfies Record<KowawaColor, string>;
 
 /**
- * The Rakazo palette colour each KOWAWA colour wears on a Rakazo bot avatar
- * (src/components/rakazo). Teal and coral have no Rakazo twin, so they take the nearest one.
+ * The Kowawa avatar palette colour each swatch wears on a flat bot avatar
+ * (src/components/kowawa). Teal and coral keep their own colours so every swatch stays distinct.
  */
-export const RAKAZO_AVATAR_COLOR = {
+export const KOWAWA_AVATAR_COLOR = {
   green: botColorHex("green"),
   blue: botColorHex("blue"),
   red: botColorHex("red"),
@@ -79,11 +79,11 @@ export const RAKAZO_AVATAR_COLOR = {
   cyan: KOWAWA_COLORS.cyan,
   pink: botColorHex("magenta"),
   yellow: botColorHex("yellow"),
-  // Teal and coral have no Rakazo twin: they keep their own colour, so every swatch gives a different avatar.
+  // Teal and coral keep their own colour so every swatch gives a different avatar.
   teal: KOWAWA_COLORS.teal,
   coral: KOWAWA_COLORS.coral,
   silver: botColorHex("gray"),
-  // The default Chief of Staff is Rakazo's Forge Orange.
+  // The default Chief of Staff uses Forge Orange.
   chrome: botColorHex("orange"),
 } satisfies Record<KowawaColor, string>;
 

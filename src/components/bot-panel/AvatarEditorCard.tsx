@@ -11,7 +11,7 @@ import { mayRename, useTeamPeople } from "@/state/team-people";
 import { MASCOT_BODY_IDS } from "../../../shared/mascot-bodies";
 import { FESTIVAL_IDS, FESTIVALS, isCarvedBody, type BotBodyId } from "../../../shared/bot-body";
 import { useFestivalDress, wornBody } from "@/lib/festival-dress";
-import { KowawaAvatar, RAKAZO_AVATARS, RAKAZO_BODY_CHOICES } from "../Avatar";
+import { KowawaAvatar, KOWAWA_AVATARS, KOWAWA_BODY_CHOICES } from "../Avatar";
 import { AvatarImageGenerator } from "../AvatarImageGenerator";
 import { AvatarFraming, OrganizationAvatarIcons, RESET_MASCOT_PATCH, useAvatarImage, type AvatarPatch } from "../avatar-editing";
 import { Segmented } from "./rows";
@@ -142,7 +142,7 @@ export function AvatarEditorCard({ bot, activeState, onPatch, onClose }: {
         {tab === "bot" && (
           <>
             <div className="grid grid-cols-5 gap-1.5">
-              {(RAKAZO_AVATARS ? MASCOT_BODY_IDS.slice(0, RAKAZO_BODY_CHOICES) : MASCOT_BODY_IDS).map((id, index) => bodyButton(id, RAKAZO_AVATARS ? `Shape ${index + 1}` : bodyName(id)))}
+              {(KOWAWA_AVATARS ? MASCOT_BODY_IDS.slice(0, KOWAWA_BODY_CHOICES) : MASCOT_BODY_IDS).map((id, index) => bodyButton(id, KOWAWA_AVATARS ? `Shape ${index + 1}` : bodyName(id)))}
             </div>
             {!showsImage && othersToMatch.length > 0 && (
               <button
@@ -175,8 +175,8 @@ export function AvatarEditorCard({ bot, activeState, onPatch, onClose }: {
                 />
               ))}
             </div>
-            {!RAKAZO_AVATARS && <MascotFaceColorPicker bot={bot} disabled={busy} onPatch={pickMascot} />}
-            {!RAKAZO_AVATARS && <button
+            {!KOWAWA_AVATARS && <MascotFaceColorPicker bot={bot} disabled={busy} onPatch={pickMascot} />}
+            {!KOWAWA_AVATARS && <button
               type="button"
               data-avatar-more
               aria-expanded={moreLooks}
@@ -186,7 +186,7 @@ export function AvatarEditorCard({ bot, activeState, onPatch, onClose }: {
               {t("botPanel.avatar.more")}
               <ChevronDown size={13} aria-hidden="true" className={cn("transition-transform", moreLooks && "rotate-180")} />
             </button>}
-            {moreLooks && !RAKAZO_AVATARS && (
+            {moreLooks && !KOWAWA_AVATARS && (
               <div data-avatar-more-looks>
                 {FESTIVAL_IDS.map((id) => (
                   <div key={id}>

@@ -1,4 +1,3 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
 import type { AvatarEyes } from "./avatar-shape";
 
 export const SHIPPED_BOT_AVATAR_VIEWBOX = "-15 -15 259 259";

@@ -950,7 +950,7 @@ export function Composer({
             <Square size={simpleDock ? 10 : 14} className="fill-current" />
           </button>
         )}
-        {/* Rakazo-style: the model sits in the composer, just before send, instead of in the chat header. */}
+        {/* The model sits in the composer, just before send, instead of in the chat header. */}
         {simpleDock && bot && !group && <ModelPicker key={bot.threadId} bot={bot} threadId={bot.threadId} quiet />}
         {!locked && <ComposerContextMenu bot={bot} group={group} members={members} className={cn(simpleDock ? "size-7" : "size-8", advanced || singleRow ? "text-ink-secondary hover:bg-raised hover:text-ink" : SIMPLE_CONTROL)} />}
         {micShown && (

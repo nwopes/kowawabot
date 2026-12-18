@@ -278,7 +278,7 @@
    they carry. Atelier and Foundry fix this via --color-accent-ink.
    ───────────────────────────────────────────────────────────────────────── */
 [data-skin="midnight"] {
-  /* Rakazo / Grok Bot palette: near-black ground, #232323 cards, monochrome greys. */
+  /* Kowawa dark palette: near-black ground, #232323 cards, monochrome greys. */
   --code-color-scheme: dark;
   --color-app: #0a0a0a;
   --color-panel: #0a0a0a;
@@ -1918,7 +1918,7 @@ body {
 :root:is([data-skin="midnight"], [data-skin="daylight"]) [data-settings-look] .glass-surface {
   background: var(--color-app);
 }
-/* Rakazo-style dialogs: a #161616 surface over a dark scrim, so it lifts off the near-black page. */
+/* Elevated dark dialogs: a #161616 surface over a dark scrim, so it lifts off the near-black page. */
 :root[data-skin="midnight"] [data-settings-look] .glass-surface {
   background: #161616;
 }
@@ -3563,7 +3563,7 @@ button:disabled.bg-danger {
   /* The window's frame keeps the desktop sidebar's colour at any width: the rail of places is a page 36px wide beside
      a full page, and both draw the frame's top bar or rail in one colour. */
   :is([data-skin="midnight"]) {
-    /* Rakazo's phone look: the same near-black ground as desktop, #232323 cards. */
+    /* Kowawa phone look: the same near-black ground as desktop, #232323 cards. */
     --color-frame: #0a0a0a;
     --color-app: #0a0a0a;
     --color-panel: #0a0a0a;
@@ -3768,7 +3768,7 @@ button:disabled.bg-danger {
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* Rakazo-style icons: the same Lucide set, drawn at a lighter 1.75 stroke everywhere. */
+/* Kowawa icons: the Lucide set, drawn at a lighter 1.75 stroke everywhere. */
 svg.lucide {
   stroke-width: 1.75;
 }

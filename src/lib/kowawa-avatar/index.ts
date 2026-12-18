@@ -1,5 +1,4 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
-// Avatar parsing from packages/contracts/src/bots/bot-avatar.ts and packages/ui-web/src/bot-avatar.tsx.
+// Kowawa bot avatar parsing and identity helpers.
 import {
   ORGANIC_AVATAR_HEART_FAMILY,
   organicAvatarFamily,
@@ -13,7 +12,7 @@ export * from "./bot-avatar-shapes";
 /** Matches the eight shipped mascot shapes. */
 export const BOT_AVATAR_SHAPE_COUNT = SHIPPED_BOT_AVATAR_SHAPE_KEYS.length;
 
-export interface ParsedRakazoAvatar {
+export interface ParsedKowawaAvatar {
   color: string;
   shapeIndex?: number;
   isImage: boolean;
@@ -21,7 +20,7 @@ export interface ParsedRakazoAvatar {
 }
 
 /** A stored avatar value: `#hex`, `#hex::shape_N` (a shipped mascot) or a data: image. */
-export function parseBotAvatar(rawColor: string): ParsedRakazoAvatar {
+export function parseBotAvatar(rawColor: string): ParsedKowawaAvatar {
   if (!rawColor) return { color: "#F97316", isImage: false };
   if (rawColor.startsWith("data:image/")) {
     return { color: "#F97316", isImage: true, imageUrl: rawColor };
@@ -41,9 +40,8 @@ export function parseBotAvatar(rawColor: string): ParsedRakazoAvatar {
 }
 
 /**
- * Rakazo never gives a new bot the heart body: it rerolls the bot's id until the organic family
- * is something else (core/src/bots/bot-look.ts `newBotLook`). Ids here are not ours to reroll, so
- * the identity is suffixed the same way instead; every other identity is drawn unchanged.
+ * New bots avoid the heart body by suffixing the identity until the organic family
+ * is another shape; every other identity is drawn unchanged.
  */
 export function newBotOrganicIdentity(identity: string): string {
   if (organicAvatarFamily(identity) !== ORGANIC_AVATAR_HEART_FAMILY) return identity;

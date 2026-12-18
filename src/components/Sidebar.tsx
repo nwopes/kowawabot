@@ -806,7 +806,7 @@ export const BotListItem = memo(function BotListItem(props: BotRowProps) {
             <span className={cn(
               "shrink-0 text-[12px] tabular-nums text-ink-secondary transition-opacity",
               // Phones show the time on every row; elsewhere only the selected row, until its actions appear.
-              // Rakazo-style: the simple list shows the time on every row, fading out while the row's actions show.
+              // The simple list shows the time on every row, fading out while the row's actions show.
               simpleList ? "text-[12px] text-ink-tertiary group-hover:opacity-0 group-focus-within:opacity-0 max-md:group-hover:opacity-100"
                 : selected ? "group-hover:opacity-0 group-focus-within:opacity-0 touch:opacity-0 max-md:touch:opacity-100" : "hidden max-md:inline",
             )}>
@@ -1094,7 +1094,7 @@ export const Sidebar = memo(function Sidebar({ open, onClose, collapseToIcons = 
   const visibleGroups = sideLists.groups.filter((g) => !q || g.name.toLowerCase().includes(q) || g.tasks?.some((task) => task.title.toLowerCase().includes(q)));
   const viewerEmail = useViewerEmail();
   const parts = partitionSidebarBots(botDrag.preview(matchingBots), { universalPins, viewerEmail, welcoming: useWelcomingBot(), searching: Boolean(q) });
-  // Rakazo-style roster: every bot is a list row (avatar, name, time, preview); no tile grid on top.
+  // Compact list roster: every bot is a list row (avatar, name, time, preview); no tile grid on top.
   const saved = { ...parts, primary: null };
   // Shown order only: drag and Alt+Up/Down keep working on the saved order, so a reorder never stores this one.
   const { primary, unsectionedChief, pinnedBots, sectionChiefs, sectionedBots, unsectionedBots } = { ...saved, ...activeBotsFirst(saved, (bot) => {
@@ -1371,7 +1371,7 @@ export const Sidebar = memo(function Sidebar({ open, onClose, collapseToIcons = 
             <div className="px-3 py-6 text-center text-[13px] text-ink-secondary">{t("sidebar.noMatch", { query })}</div>
           )}
           {!q && <NeedsYouButton compact={rail} />}{!q && <SidebarPeople compact={rail} onOpened={phone ? onClose : undefined} />}
-          {/* Rakazo-style: the Chief of Staff is simply the first row, on phones too (no hero block). */}
+          {/* The Chief of Staff is simply the first row, on phones too (no hero block). */}
           {unsectionedChief && (
             <div className={phone ? undefined : "mb-1.5"}>
               <BotListItem {...botRow(unsectionedChief)} />

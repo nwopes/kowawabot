@@ -1,6 +1,4 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
-// Palette from packages/contracts/src/bots/bot-avatar.ts; resolution and eye tone from
-// packages/core/src/avatars/bot-avatar-colors.ts.
+// Kowawa bot avatar palette, color resolution, and eye tone helpers.
 
 export interface BotColorDef {
   id: string;

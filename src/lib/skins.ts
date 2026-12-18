@@ -32,7 +32,7 @@ export const SKINS: readonly Skin[] = [
 export type SkinChoice = SkinId | "system";
 export const THEME_SKINS = { light: "daylight", dark: "midnight" } as const satisfies Record<"light" | "dark", SkinId>;
 
-// Kowawa is dark-first (the Rakazo look), whatever the phone or computer's own setting; Appearance can still change it.
+// Kowawa is dark-first by default, whatever the phone or computer's own setting; Appearance can still change it.
 export const DEFAULT_SKIN_CHOICE: SkinChoice = "midnight";
 export const PRIOR_INSTALL_SKIN: SkinId = "midnight";
 

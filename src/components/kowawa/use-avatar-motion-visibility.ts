@@ -1,4 +1,3 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
 import { useEffect, useRef, useState } from "react";
 
 type Watcher = { visible: boolean; notify: (visible: boolean, reduced: boolean) => void };

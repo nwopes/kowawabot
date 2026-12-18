@@ -1,0 +1,292 @@
+/* Kowawa mascot avatar motion and eye-ink styles. */
+
+.kowawa-mascot-avatar-body {
+  transform-origin: center;
+  transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kowawa-mascot-avatar-body-working {
+  opacity: 0;
+}
+
+.kowawa-mascot-avatar[data-working="true"] .kowawa-mascot-avatar-body-idle {
+  opacity: 0;
+}
+
+.kowawa-mascot-avatar[data-working="true"] .kowawa-mascot-avatar-body-working {
+  opacity: 1;
+}
+
+.kowawa-mascot-avatar-eyes {
+  transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kowawa-mascot-avatar-eyes-working {
+  opacity: 0;
+}
+
+.kowawa-mascot-avatar[data-working="true"] .kowawa-mascot-avatar-eyes-idle {
+  opacity: 0;
+}
+
+.kowawa-mascot-avatar[data-working="true"] .kowawa-mascot-avatar-eyes-working {
+  opacity: 1;
+}
+
+.kowawa-mascot-avatar[data-eye-pattern="0"] .kowawa-mascot-avatar-eyes-working {
+  animation: kowawa-mascot-eyes-loop-0 6.6s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-eye-pattern="1"] .kowawa-mascot-avatar-eyes-working {
+  animation: kowawa-mascot-eyes-loop-1 7.2s ease-in-out -1.4s infinite;
+}
+
+.kowawa-mascot-avatar[data-eye-pattern="2"] .kowawa-mascot-avatar-eyes-working {
+  animation: kowawa-mascot-eyes-loop-2 6.1s ease-in-out -3.2s infinite;
+}
+
+.kowawa-mascot-avatar[data-eye-pattern="3"] .kowawa-mascot-avatar-eyes-working {
+  animation: kowawa-mascot-eyes-loop-3 7.8s ease-in-out -2.1s infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="0"] .kowawa-mascot-avatar-body-working {
+  animation: kowawa-mascot-float 1.8s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="1"] .kowawa-mascot-avatar-body-working {
+  animation: kowawa-mascot-stretch 1.35s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="2"] .kowawa-mascot-avatar-body-working,
+.kowawa-mascot-avatar[data-shape-family="8"] .kowawa-mascot-avatar-body-working {
+  animation: kowawa-mascot-sway 1.6s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="3"] .kowawa-mascot-avatar-body-working,
+.kowawa-mascot-avatar[data-shape-family="4"] .kowawa-mascot-avatar-body-working {
+  animation: kowawa-mascot-turn 2.4s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="5"] .kowawa-mascot-avatar-body-working,
+.kowawa-mascot-avatar[data-shape-family="9"] .kowawa-mascot-avatar-body-working {
+  animation: kowawa-mascot-squash 1.35s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="6"] .kowawa-mascot-avatar-body-working {
+  animation: kowawa-mascot-pulse 1.1s ease-in-out infinite;
+}
+
+.kowawa-mascot-avatar[data-shape-family="7"] .kowawa-mascot-avatar-body-working {
+  transform-origin: center 20%;
+  animation: kowawa-mascot-ring 1.35s ease-in-out infinite;
+}
+
+/* Idle, offscreen and hidden avatars hold still: SVG motion repaints on the main thread. */
+.kowawa-mascot-avatar[data-paused="true"] .kowawa-mascot-avatar-body,
+.kowawa-mascot-avatar[data-paused="true"] .kowawa-mascot-avatar-eyes,
+.kowawa-mascot-avatar[data-working="false"] .kowawa-mascot-avatar-body-working,
+.kowawa-mascot-avatar[data-working="false"] .kowawa-mascot-avatar-eyes-working {
+  animation-play-state: paused;
+}
+
+@keyframes kowawa-mascot-float {
+  0%,
+  100% {
+    transform: translateY(calc(2 * var(--kowawa-mascot-unit))) scaleX(1.02);
+  }
+  50% {
+    transform: translateY(calc(-3 * var(--kowawa-mascot-unit))) scaleX(0.98);
+  }
+}
+
+@keyframes kowawa-mascot-stretch {
+  0%,
+  100% {
+    transform: translateY(calc(2 * var(--kowawa-mascot-unit))) scale(1.04, 0.96);
+  }
+  50% {
+    transform: translateY(calc(-3 * var(--kowawa-mascot-unit))) scale(0.96, 1.05);
+  }
+}
+
+@keyframes kowawa-mascot-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateX(calc(-1 * var(--kowawa-mascot-unit)));
+  }
+  50% {
+    transform: rotate(3deg) translateX(var(--kowawa-mascot-unit));
+  }
+}
+
+@keyframes kowawa-mascot-turn {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(0.98);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+
+@keyframes kowawa-mascot-squash {
+  0%,
+  100% {
+    transform: scale(1.04, 0.96);
+  }
+  50% {
+    transform: scale(0.96, 1.04);
+  }
+}
+
+@keyframes kowawa-mascot-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes kowawa-mascot-ring {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  35% {
+    transform: rotate(5deg);
+  }
+  65% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes kowawa-mascot-eyes-loop-0 {
+  0%,
+  100% {
+    transform: translate(-9%, 1%) scaleY(0.94);
+  }
+  18% {
+    transform: translate(9%, -2%) scaleY(1.04);
+  }
+  34% {
+    transform: translate(0, -8%) scale(1.08);
+  }
+  48% {
+    transform: scale(1.12, 0.82);
+  }
+  51% {
+    transform: scale(1.05, 0.08);
+  }
+  54% {
+    transform: scale(1.12, 0.9);
+  }
+  72% {
+    transform: translate(-5%, 7%) scaleY(0.9);
+  }
+  86% {
+    transform: translate(7%, 3%);
+  }
+}
+
+@keyframes kowawa-mascot-eyes-loop-1 {
+  0%,
+  100% {
+    transform: translate(0, -8%) scale(1.06);
+  }
+  16% {
+    transform: translate(8%, 2%);
+  }
+  31% {
+    transform: translate(0, 8%) scaleY(0.9);
+  }
+  46% {
+    transform: translate(-8%, 2%);
+  }
+  61% {
+    transform: scale(0.88, 1.1);
+  }
+  76% {
+    transform: translateY(-7%) scaleY(1.08);
+  }
+  88% {
+    transform: translateY(6%) scale(1.08, 0.86);
+  }
+}
+
+@keyframes kowawa-mascot-eyes-loop-2 {
+  0%,
+  100% {
+    transform: scale(0.9, 1.08);
+  }
+  20% {
+    transform: scale(1.14, 0.84);
+  }
+  24% {
+    transform: scale(1.08, 0.08);
+  }
+  28% {
+    transform: scale(1.02);
+  }
+  45% {
+    transform: translate(-9%, -3%) scaleY(0.94);
+  }
+  62% {
+    transform: translate(9%, 2%) scaleY(1.05);
+  }
+  80% {
+    transform: translate(0, -8%) scale(1.06);
+  }
+}
+
+@keyframes kowawa-mascot-eyes-loop-3 {
+  0%,
+  100% {
+    transform: translateY(7%) scaleY(0.9);
+  }
+  14% {
+    transform: translateY(-9%) scaleY(1.08);
+  }
+  30% {
+    transform: translate(8%, -2%);
+  }
+  47% {
+    transform: translate(-8%, 3%) scaleY(0.94);
+  }
+  63% {
+    transform: scale(1.12, 0.82);
+  }
+  78% {
+    transform: translate(0, -7%) scale(0.9, 1.08);
+  }
+  91% {
+    transform: translate(0, 5%) scale(1.06, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kowawa-mascot-avatar[data-shape-family] .kowawa-mascot-avatar-body {
+    animation: none;
+    d: var(--kowawa-mascot-path);
+    transition: none;
+  }
+
+  .kowawa-mascot-avatar[data-eye-pattern] .kowawa-mascot-avatar-eyes {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Eye inks. The cut-out takes the page colour. */
+.kowawa-mascot-eyes-page {
+  fill: var(--color-app, #0a0a0a);
+}
+
+.kowawa-mascot-eyes-dark {
+  fill: #0a0a0a;
+}
+
+.kowawa-mascot-eyes-light {
+  fill: #f5f5f5;
+}

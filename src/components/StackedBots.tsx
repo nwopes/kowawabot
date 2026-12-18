@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import type { SidebarDensity } from "@/lib/sidebar-preferences";
 import type { Bot } from "@/state/store";
 import { BotAvatar } from "./Avatar";
-import { RakazoGroupAvatar } from "./rakazo/RakazoGroupAvatar";
+import { KowawaGroupAvatar } from "./kowawa/KowawaGroupAvatar";
 
 const slotFor = (density: SidebarDensity, large: boolean) => density === "icons" ? "size-12" : large ? "size-9" : "size-8";
 
@@ -29,7 +29,7 @@ export function StackedBots({ members, density, large = false }: { members: Bot[
   }
   return (
     <div className={cn("flex shrink-0 items-center justify-center", slotSize)}>
-      <RakazoGroupAvatar
+      <KowawaGroupAvatar
         members={members}
         memberKey={(b) => b.id}
         renderMember={(b, size) => <BotAvatar bot={b} state="happy" size={size} animated={false} />}

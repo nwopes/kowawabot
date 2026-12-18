@@ -9,7 +9,7 @@ import {
 } from "react";
 import { cn } from "@/lib/cn";
 import { avatarMarks, type AvatarKind } from "@/lib/avatar-marks";
-import { CHROME_EYES, CHROME_GRADIENT, KOWAWA_COLORS, RAKAZO_AVATAR_COLOR, type KowawaColor, type KowawaMotion, type KowawaState } from "@/lib/mascot";
+import { CHROME_EYES, CHROME_GRADIENT, KOWAWA_COLORS, KOWAWA_AVATAR_COLOR, type KowawaColor, type KowawaMotion, type KowawaState } from "@/lib/mascot";
 import { CursorAvatar, type CursorAvatarHandle } from "./CursorAvatar";
 import { ACTIVE_STATES } from "./mascot-motion";
 import { avatarCropRadius, botAvatarProfile, clampAvatarFocus, clampAvatarZoom, mascotFaceInk, type BotAvatarCrop, type MascotFaceColor } from "../../shared/bot-avatar";
@@ -19,22 +19,22 @@ import { useFestivalDress, wornBody } from "@/lib/festival-dress";
 import { t } from "@/lib/i18n";
 import { CarvedAvatar } from "./CarvedAvatar";
 import { steelBodyImage } from "@/lib/steel-body";
-import { newBotOrganicIdentity, organicAvatarFamily } from "@/lib/rakazo-avatar";
+import { newBotOrganicIdentity, organicAvatarFamily } from "@/lib/kowawa-avatar";
 import { MASCOT_BODY_IDS } from "../../shared/mascot-bodies";
-import { RakazoBotAvatar } from "./rakazo/RakazoBotAvatar";
+import { KowawaBotAvatar } from "./kowawa/KowawaBotAvatar";
 
-/** Bots (and every KowawaAvatar) wear Rakazo's flat mascots; false brings back the cursor mascot. */
-const USE_RAKAZO_AVATARS = true;
-/** Pickers read this: Rakazo mascots have one face, so expression, eye colour and costume choices are not offered. */
-export const RAKAZO_AVATARS = USE_RAKAZO_AVATARS;
+/** Bots (and every KowawaAvatar) wear Kowawa's flat mascots; false brings back the cursor mascot. */
+const USE_KOWAWA_AVATARS = true;
+/** Pickers read this: Kowawa flat mascots have one face, so expression, eye colour and costume choices are not offered. */
+export const KOWAWA_AVATARS = USE_KOWAWA_AVATARS;
 
-// Rakazo draws ten organic body families; 2 and 8 are the same round blob, so nine look different. Each pickable body
+// Kowawa draws ten organic body families; 2 and 8 are the same round blob, so nine look different. Each pickable body
 // gets its own family, in order, and the pickers offer only the first nine.
 const BODY_FAMILIES = [0, 1, 2, 3, 4, 5, 6, 7, 9, 8];
-export const RAKAZO_BODY_CHOICES = 9;
+export const KOWAWA_BODY_CHOICES = 9;
 const bodyIdentities = new Map<string, string>();
-/** An identity whose Rakazo body is the one this body id stands for. */
-export function rakazoBodyIdentity(bodyId: string): string {
+/** An identity whose Kowawa body is the one this body id stands for. */
+export function kowawaBodyIdentity(bodyId: string): string {
   let identity = bodyIdentities.get(bodyId);
   if (identity) return identity;
   const index = (MASCOT_BODY_IDS as readonly string[]).indexOf(bodyId);
@@ -89,9 +89,9 @@ function mix(hex: string, toward: string, t: number): string {
     .join("")}`;
 }
 
-// Flat fill: one colour across the whole body, like Rakazo's mascots (no glossy 3D gradient).
+// Flat fill: one colour across the whole body (no glossy 3D gradient).
 const FLAT_LOOK = true;
-/** Rakazo cuts the eyes out in the page colour. */
+/** Cuts the eyes out in the page colour. */
 const FLAT_EYES = "#0a0a0a";
 
 const gradientFor = (color: KowawaColor): [string, string, string] => {
@@ -139,13 +139,13 @@ export type KowawaAvatarProps = {
   faceColor?: MascotFaceColor | null;
   /** Whose face this is; a decorative mascot has none. */
   kind?: AvatarKind;
-  /** Stable identity (a bot's id) that picks the Rakazo body; left out, the colour picks it, as in Rakazo. */
+  /** Stable identity (a bot's id) that picks the Kowawa body; left out, the colour picks it. */
   identity?: string;
 };
 
 function KowawaAvatarComponent(props: KowawaAvatarProps, ref: React.Ref<KowawaAvatarHandle>) {
   const { bodyId, color, size, state, motion, motionKey, gaze, trackPointer, animated, label, kind } = props;
-  if (USE_RAKAZO_AVATARS) return <RakazoKowawaAvatar ref={ref} {...props} />;
+  if (USE_KOWAWA_AVATARS) return <FlatKowawaAvatar ref={ref} {...props} />;
   if (isCarvedBody(bodyId)) {
     return (
       <CarvedAvatar
@@ -249,20 +249,20 @@ function GradientAvatarComponent(
 
 const GradientAvatar = forwardRef(GradientAvatarComponent);
 
-function RakazoKowawaAvatarComponent(
+function FlatKowawaAvatarComponent(
   { color, state = "idle", size = 44, label, animated, kind, identity, bodyId }: KowawaAvatarProps,
   ref: React.Ref<KowawaAvatarHandle>,
 ) {
-  // Rakazo mascots have no blink, spin or expression beats; the handle stays so callers keep working.
+  // Kowawa flat mascots have no blink, spin or expression beats; the handle stays so callers keep working.
   useImperativeHandle(ref, () => ({ blink: () => {}, spin: () => {}, setExpression: () => {} }));
-  const hex = RAKAZO_AVATAR_COLOR[color] ?? RAKAZO_AVATAR_COLOR.chrome;
-  // Rakazo moves a mascot only while its bot works: an explicit `animated`, else an activity state.
+  const hex = KOWAWA_AVATAR_COLOR[color] ?? KOWAWA_AVATAR_COLOR.chrome;
+  // Kowawa moves a mascot only while its bot works: an explicit `animated`, else an activity state.
   const working = animated ?? ACTIVE_STATES.has(state);
   return (
     <span {...avatarMarks(kind, "mascot")} className="inline-flex shrink-0">
-      <RakazoBotAvatar
+      <KowawaBotAvatar
         color={hex}
-        identity={identity?.startsWith("body:") ? identity : identity ? newBotOrganicIdentity(identity) : bodyId ? rakazoBodyIdentity(bodyId) : newBotOrganicIdentity(hex)}
+        identity={identity?.startsWith("body:") ? identity : identity ? newBotOrganicIdentity(identity) : bodyId ? kowawaBodyIdentity(bodyId) : newBotOrganicIdentity(hex)}
         size={size}
         working={working}
         label={label}
@@ -271,14 +271,14 @@ function RakazoKowawaAvatarComponent(
   );
 }
 
-const RakazoKowawaAvatar = forwardRef(RakazoKowawaAvatarComponent);
+const FlatKowawaAvatar = forwardRef(FlatKowawaAvatarComponent);
 
 export const KowawaAvatar = memo(forwardRef(KowawaAvatarComponent));
 
 export type BotAvatarProps = Omit<KowawaAvatarProps, "color" | "gradient"> & {
   readable?: boolean;
   bot: {
-    /** Seeds the Rakazo body, so each bot keeps its shape. */
+    /** Seeds the Kowawa body, so each bot keeps its shape. */
     id?: string;
     name?: string;
     color: KowawaColor;
@@ -332,7 +332,7 @@ export function BotAvatar({ bot, size = 44, label, readable = false, ...mascotPr
         label={label ?? bot.name}
         kind="bot"
         // A body the person picked decides the shape; until then each bot keeps the one its id gives it.
-        identity={bot.mascotBody ? rakazoBodyIdentity(bot.mascotBody) : bot.id ?? bot.name}
+        identity={bot.mascotBody ? kowawaBodyIdentity(bot.mascotBody) : bot.id ?? bot.name}
       />
     );
   }

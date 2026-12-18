@@ -1,10 +1,9 @@
-// Ported from Rakazo (github.com/elie222/rakazo), Apache-2.0
-// From packages/ui-web/src/group-avatar.tsx. Members are drawn by the caller, so photo avatars
+// Group avatar composition: members are drawn by the caller so photo avatars
 // and the bot's own colour mapping stay with the host app.
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export interface RakazoGroupAvatarProps<T> {
+export interface KowawaGroupAvatarProps<T> {
   members: readonly T[];
   memberKey: (member: T, index: number) => string | number;
   renderMember: (member: T, size: number) => ReactNode;
@@ -13,13 +12,13 @@ export interface RakazoGroupAvatarProps<T> {
 }
 
 /** Two members sit on a diagonal, three in a triangle; more show two and a count. */
-export function RakazoGroupAvatar<T>({
+export function KowawaGroupAvatar<T>({
   members,
   memberKey,
   renderMember,
   size = 38,
   className,
-}: RakazoGroupAvatarProps<T>) {
+}: KowawaGroupAvatarProps<T>) {
   const pair = members.length === 2;
   const miniSize = Math.round(size * (pair ? 0.65 : 0.54));
   const positions: CSSProperties[] = pair
@@ -36,7 +35,7 @@ export function RakazoGroupAvatar<T>({
 
   return (
     <div
-      className={cn("rakazo-group-avatar relative rounded-full select-none", className)}
+      className={cn("kowawa-group-avatar relative rounded-full select-none", className)}
       style={{ width: size, height: size, flex: "none" }}
     >
       {visibleMembers.map((member, index) => (
