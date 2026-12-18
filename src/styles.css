@@ -281,7 +281,7 @@
   /* Kowawa dark palette: near-black ground, #232323 cards, monochrome greys. */
   --code-color-scheme: dark;
   --color-app: #0a0a0a;
-  --color-panel: #0a0a0a;
+  --color-panel: #0f0f0f;
   --color-raised: #232323;
   --color-raised-hover: #2e2e2e;
   --color-composer: #232323;
@@ -292,7 +292,7 @@
   --color-menu-active: #f5f5f521;
   --color-inset: #161616;
   --color-control: #2a2a2a;
-  --color-hairline: #f5f5f51a;
+  --color-hairline: #f5f5f52a;
   --color-ink: #f5f5f5;
   --color-ink-secondary: #f5f5f5a8;
   --color-ink-tertiary: #f5f5f58a;
@@ -303,7 +303,7 @@
   --color-bubble-user: #3e3e3e;
   --color-bubble-user-ink: #f5f5f5;
   --color-success: #00ba69;
-  --color-danger: #ff6463;
+  --color-danger: #f55858;
   --color-danger-ink: #ffffff;
   --color-success-ink: #072114;
   --color-warning: #e28600;
@@ -3430,7 +3430,7 @@ button:disabled.bg-danger {
     --color-accent-border: color(display-p3 0.3457 0.6136 0.9909);
     --color-accent-text: color(display-p3 0.5417 0.7465 0.9948);
     --color-success: color(display-p3 0.3728 0.8349 0.5737);
-    --color-danger: color(display-p3 0.9587 0.3424 0.3958);
+    --color-danger: color(display-p3 0.9379 0.3343 0.3866);
     --color-warning: color(display-p3 0.9705 0.5992 0.0744);
   }
   :is([data-skin="atelier"]) {
@@ -3564,9 +3564,9 @@ button:disabled.bg-danger {
      a full page, and both draw the frame's top bar or rail in one colour. */
   :is([data-skin="midnight"]) {
     /* Kowawa phone look: the same near-black ground as desktop, #232323 cards. */
-    --color-frame: #0a0a0a;
+    --color-frame: #0f0f0f;
     --color-app: #0a0a0a;
-    --color-panel: #0a0a0a;
+    --color-panel: #0f0f0f;
     --color-raised: #232323;
     --color-raised-hover: #2e2e2e;
     --color-composer: #232323;
@@ -3575,7 +3575,7 @@ button:disabled.bg-danger {
     --color-menu: #232323;
     --color-inset: #161616;
     --color-control: #2a2a2a;
-    --color-hairline: #f5f5f51a;
+    --color-hairline: #f5f5f52a;
     --radius-lg: 12px;
     --radius-xl: 18px;
     --radius-2xl: 22px;
