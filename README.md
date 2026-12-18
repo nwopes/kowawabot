@@ -4,7 +4,7 @@
 
 **Your own team of AI bots, in a local-first chat app.**
 
-[Quick start](#quick-start) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Self-hosting](docs/self-hosting.md) &nbsp;·&nbsp; [Releases](https://github.com/nwopes/kowawa/releases/latest)
+[Quick start](#quick-start) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Showcase](#showcase-kowawa-in-daily-use) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Self-hosting](docs/self-hosting.md) &nbsp;·&nbsp; [Releases](https://github.com/nwopes/kowawa/releases/latest)
 
 <sub>Kowawa is an independent, open-source, local-first multi-agent chat app inspired by **Grok Bot** — bring your own agents and models, run on your own machine under Apache 2.0. Not affiliated with xAI, Meta, OpenAI, or Manus.</sub>
 
@@ -64,6 +64,45 @@ already have:
   safety boundary is currently certified—your own computer, plus 500+ apps through Composio or custom MCP servers. Host control is
   available on macOS, Windows, and Ubuntu Xorg after explicit opt-in. Ubuntu Wayland host control remains disabled while
   real-seat safety work is resolved.
+
+## Showcase: Kowawa in daily use
+
+I run Kowawa as my own always-on AI team: 17 agents in five departments, on a Hetzner server behind a Cloudflare Tunnel, reachable from my Android phone and any browser. A normal day:
+
+- **7:30 AM.** Kowawa, my Chief of Staff, sends the morning brief: what the team did overnight, my calendar and the weather.
+- **Morning.** I ask Patch how my PR is doing. It finds the failing test, pushes a fix and drafts a reply to the reviewer.
+- **Afternoon.** I drop raw footage on Reel. It cuts a 60-second vertical reel with captions while Juno designs the cover.
+- **4:10 PM.** Ledger posts the market close, and Mint flags a crypto price alert.
+- **2:00 AM.** Warden checks the server, backups and security updates while I sleep.
+
+| | |
+|---|---|
+| ![Live agent](docs/showcase/02-live-agent-in-action.png) | ![Team map](docs/showcase/03-team-map.png) |
+| **Live, mid-task.** *"Edit this video for me"*: Reel transcribes the 4K file, finds the hook and streams its cut list while it renders. | **Team map.** Studio, Markets, Engineering, Research and Life Ops, each with a lead (👑) and specialists, under Kowawa as Chief of Staff. |
+| ![Trading](docs/showcase/05-trading-check.png) | ![Crypto](docs/showcase/06-crypto-check.png) |
+| **"Check up on my trading account."** Ledger does a read-only market-close check, and the scheduled summary lands in the same chat. | **"Check up on my crypto account."** Mint reports overnight moves and the alert that fired, and confirms nothing was approved or moved. |
+| ![PR status](docs/showcase/07-pr-status.png) | ![Skill install](docs/showcase/08-skill-install.png) |
+| **"How is my PR doing?"** Patch reads CI, fixes the failing test and posts the reviewer reply once I say yes. | **Skills from a prompt.** Scout finds a YouTube-transcript skill, installs it, and uses it straight away. |
+| ![Launch Room](docs/showcase/09-group-chat-agents-talking.png) | ![Automations](docs/showcase/10-automations.png) |
+| **Agents talking to each other.** One message starts a relay: Reel → Juno → Quill → Scout, each handoff an `@mention`. | **Automations.** Morning brief, nightly server check, market close, crypto alerts and PR digest, all run on the server on schedule. |
+| ![Avatar editor](docs/showcase/11b-avatar-editor.png) | ![Phone](docs/showcase/15-mobile-chat.png) |
+| **Custom icons.** A mascot, a generated picture or an uploaded one, cropped to a circle, rounded square or square. | **On my phone.** The same bots, threads and memory in the Android app. |
+
+```mermaid
+flowchart LR
+    A["📱 Android app"] --> CF
+    B["💻 Browser on any laptop"] --> CF
+    CF["☁️ Cloudflare Tunnel<br/>HTTPS · no open inbound ports"] --> K
+    K["Kowawa on a Hetzner VPS<br/>non-root systemd service<br/>bots · memory · routines"]
+    K --> C["Claude Code CLI"]
+    K --> L["💻 My laptop / local PC"]
+    K --> D["🖥️ Cloud & private desktops"]
+    K --> P["🔌 Connected apps<br/>GitHub · Gmail · Slack · Notion"]
+```
+
+**[Full showcase →](docs/showcase/README.md)** has all 20 screenshots, the feature list and the self-hosting setup.
+
+<sub>Showcase screenshots are from a demo workspace filled with sample data. No real accounts, keys, addresses or personal chats are shown.</sub>
 
 ## How Kowawa compares
 
