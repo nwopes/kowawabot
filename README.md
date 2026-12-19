@@ -4,25 +4,20 @@
 
 **My always-on AI team: 17 agents in five departments, on my own server, in my pocket.**
 
-[Showcase](#showcase-kowawa-in-daily-use) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Self-hosting](docs/self-hosting.md) &nbsp;·&nbsp; [Android app](../../releases/latest)
+[Showcase](#showcase-kowawa-in-daily-use) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Self-hosting](docs/self-hosting.md)
 
 Kowawa is a self-hosted workspace where every contact is an AI agent. Each one has a name, a face, a job, a model and its own tools.
 They sit in departments (Studio, Markets, Engineering, Research, Life Ops) under one Chief of Staff, talk to each other in group chats, and run scheduled jobs while I sleep.
-It runs on a Hetzner VPS behind a Cloudflare Tunnel, and I reach it from my Android phone or any browser.
+It runs on a Hetzner VPS behind a Cloudflare Tunnel, and I reach it from my phone or any browser.
 
 ![Self-hosted](https://img.shields.io/badge/self--hosted-Hetzner%20VPS-d50c2d?logo=hetzner&logoColor=white)
 ![Cloudflare Tunnel](https://img.shields.io/badge/access-Cloudflare%20Tunnel-f38020?logo=cloudflare&logoColor=white)
-![Android](https://img.shields.io/badge/phone-Android%20app-3ddc84?logo=android&logoColor=white)
 ![Agents](https://img.shields.io/badge/agents-Claude%20·%20Codex%20·%20Grok-d97757)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/license-Apache%202.0-38d591)
 
 <br>
 
-<a href="../../releases/latest/download/Kowawa.apk">
-  <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%20Get%20the%20Android%20app-.apk-3ddc84?style=for-the-badge&labelColor=070707" alt="Download the Kowawa Android app (.apk)" height="40">
-</a>
-&nbsp;
 <a href="docs/self-hosting.md">
   <img src="https://img.shields.io/badge/%F0%9F%96%A5%EF%B8%8F%20%20Host%20your%20own-server%20guide-f38020?style=for-the-badge&labelColor=070707" alt="Self-hosting guide" height="40">
 </a>
@@ -31,7 +26,7 @@ It runs on a Hetzner VPS behind a Cloudflare Tunnel, and I reach it from my Andr
   <img src="https://img.shields.io/badge/%F0%9F%92%BB%20%20Run%20it%20locally-quick%20start-1084fe?style=for-the-badge&labelColor=070707" alt="Quick start" height="40">
 </a>
 
-<sub>Server: any Linux VPS with Node 24+ &nbsp;·&nbsp; Phone: Android .apk &nbsp;·&nbsp; Desktop: build from source on macOS, Windows or Ubuntu</sub>
+<sub>Server: any Linux VPS with Node 24+ &nbsp;·&nbsp; Phone: any browser, installable as a web app &nbsp;·&nbsp; Desktop: build from source on macOS, Windows or Ubuntu</sub>
 
 <br>
 <br>
